@@ -80,3 +80,5 @@
 3. **Live SCADA**: Open **Live SCADA** → select `EQ-LAB-01` → click **Start Live Reaction** → turn up Heating / turn down Cooling to trigger the `> 85 °C` **Safety Interlock**.
 4. **3D Digital Twin**: Open **Digital Twin** → click `EQ-LAB-01` → show the spinning stirrer, pH/heat liquid color, rising gas bubbles, and flashing red fault beacon.
 5. **Alerts & Reports**: Open **Safety Alerts** and **Reports** → show how alerts are tracked and exported as a PDF report.
+<:
+ML">
