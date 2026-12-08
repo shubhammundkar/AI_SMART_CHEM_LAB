@@ -140,6 +140,23 @@ class DigitalTwinService:
                 }
 
             eq_dict["active_fault"] = simulator.get_equipment_fault(eq.equipment_id)
+
+            # Overlay live SCADA reaction telemetry onto 3D Digital Twin if active
+            from backend.services.scada_engine import scada_engine
+            scada_st = scada_engine.stations.get(eq.equipment_id)
+            if scada_st and scada_st.active:
+                eq_dict["status"] = "WARNING" if scada_st.interlock_tripped else "RUNNING"
+                eq_dict["telemetry"]["temperature"] = round(scada_st.live_temp_C, 2)
+                eq_dict["telemetry"]["temperature_degC"] = round(scada_st.live_temp_C, 2)
+                eq_dict["telemetry"]["pH"] = round(scada_st.live_pH, 2) if scada_st.live_pH is not None else None
+                eq_dict["telemetry"]["pressure"] = round(scada_st.live_pressure_bar * 100.0, 2)
+                eq_dict["telemetry"]["pressure_kPa"] = round(scada_st.live_pressure_bar * 100.0, 2)
+                eq_dict["telemetry"]["gas"] = round(scada_st.live_gas_ppm, 1)
+                eq_dict["telemetry"]["gas_concentration_ppm"] = round(scada_st.live_gas_ppm, 1)
+                if scada_st.interlock_tripped and eq_dict["active_fault"] == "NONE":
+                    eq_dict["active_fault"] = "SCADA_INTERLOCK_TRIP"
+                eq_dict["scada"] = scada_st.to_dict()
+
             equipment_data.append(eq_dict)
 
         return {
