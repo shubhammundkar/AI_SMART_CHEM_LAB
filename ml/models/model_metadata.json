@@ -1,0 +1,33 @@
+{
+  "generated_at_utc": "2026-11-29T17:25:49Z",
+  "dataset_name": "smart_chem_lab_dataset",
+  "models": {
+    "experiment_outcome": {
+      "artifact": "experiment_model.joblib",
+      "accuracy": 0.816,
+      "macro_f1": 0.6356,
+      "roc_auc_not_successful": 0.8859,
+      "majority_baseline_accuracy": 0.7227
+    },
+    "yield_prediction": {
+      "artifact": "yield_model.joblib",
+      "mae": 4.7075,
+      "r2_score": 0.6114
+    },
+    "sensor_anomaly": {
+      "artifact": "anomaly_model.joblib",
+      "accuracy": 0.9907,
+      "macro_f1": 0.9327
+    },
+    "predictive_maintenance": {
+      "artifact": "maintenance_model.joblib",
+      "roc_auc": 0.927,
+      "pr_auc": 0.4264
+    },
+    "gas_monitoring": {
+      "artifact": "gas_model.joblib",
+      "mae": 11.4182,
+      "r2_score": 0.5989
+    }
+  }
+}

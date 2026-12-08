@@ -1,0 +1,69 @@
+{
+  "manifest_version": "1.0",
+  "created_at_utc": "2026-10-24T16:05:00Z",
+  "project": "AI-Powered Digital Twin for Smart Chemistry Laboratory",
+  "project_root": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB",
+  "description": "Pre-repair baseline manifest recording original file paths, sizes, and SHA-256 hashes.",
+  "files": {
+    "data\\processed\\smart_chem_lab_dataset.csv": {
+      "size": 2706582,
+      "sha256": "e1e4bdc5ca0b069f8e4bcbd4de09914be098b4c39efa81c985c9748e953cc92d",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\smart_chem_lab_dataset.csv"
+    },
+    "data\\processed\\smart_chem_lab_dataset.xlsx": {
+      "size": 1052239,
+      "sha256": "6421a61498b65e50234180b788e217ecc79bf3e90a5e8da607417c8ca77c6957",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\smart_chem_lab_dataset.xlsx"
+    },
+    "data\\processed\\data_dictionary.csv": {
+      "size": 4558,
+      "sha256": "89eeab5d039329c66fdcc98678c3e92601ae1531fd49872b26bb03e45cbb7b85",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\data_dictionary.csv"
+    },
+    "data\\processed\\dataset_summary.json": {
+      "size": 5708,
+      "sha256": "96d7ab5253453c0c38a766e2d505a8efb733d97ef73e368cd535650503fd4b88",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\dataset_summary.json"
+    },
+    "data\\processed\\dataset_validation_report.json": {
+      "size": 2368,
+      "sha256": "fa76bf7cd6ee198d4cc325fd7398401d7def3a5a448cb1f3398348b75f1ecf45",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\dataset_validation_report.json"
+    },
+    "data\\processed\\train.csv": {
+      "size": 1894633,
+      "sha256": "992d3153b725a58ba011fdafd10dcc9f8c2a1ccbc849f64ec9386442debe72f5",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\train.csv"
+    },
+    "data\\processed\\validation.csv": {
+      "size": 406738,
+      "sha256": "6368e1fa0ebbca311e46086cbb505fd24700205b9a5a5d753e2f10985e1524d7",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\validation.csv"
+    },
+    "data\\processed\\test.csv": {
+      "size": 406949,
+      "sha256": "6c725585e68cb4fd04916b837d373a7a81fba2845094ee9c50d98ed166ce2c87",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\data\\processed\\test.csv"
+    },
+    "scripts\\generate_dataset.py": {
+      "size": 48089,
+      "sha256": "3ccbeb54601171b732322833bc086d2292989ae538adb684f4770b0b0d1b34aa",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\scripts\\generate_dataset.py"
+    },
+    "scripts\\validate_dataset.py": {
+      "size": 19592,
+      "sha256": "55530d2ff0c91eb43f1f2ac1891a1cf5ad6776240d555daf28b5040e3d8053f8",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\scripts\\validate_dataset.py"
+    },
+    "reports\\dataset_audit.md": {
+      "size": 24623,
+      "sha256": "783e3dfd08b8eab2a145bda1fa75fe754aeb7bb025e7f6ef6b0ea4ae96031312",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\reports\\dataset_audit.md"
+    },
+    "reports\\dataset_generation_report.md": {
+      "size": 15071,
+      "sha256": "cfeca15121ae5e3a4aebf4c04be4b4a80fa13bd92337e720749e3917290e902c",
+      "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_baseline_20261024\\reports\\dataset_generation_report.md"
+    }
+  }
+}

@@ -1,0 +1,780 @@
+{
+  "timestamp_utc": "2026-11-29T17:25:49Z",
+  "dataset_splits": {
+    "train_samples": 7000,
+    "validation_samples": 1500,
+    "test_samples": 1500
+  },
+  "baseline_comparison": {
+    "pre_run_majority_baseline_accuracy": 0.7227,
+    "majority_class": "SUCCESSFUL"
+  },
+  "models": {
+    "experiment_outcome_pre_run": {
+      "validation": {
+        "accuracy": 0.8307,
+        "macro_f1": 0.6632,
+        "weighted_f1": 0.8152,
+        "roc_auc_not_successful": 0.8817,
+        "majority_baseline_accuracy": 0.7273,
+        "classification_report": {
+          "INCOMPLETE_OR_FAILED": {
+            "precision": 0.6,
+            "recall": 0.42134831460674155,
+            "f1-score": 0.49504950495049505,
+            "support": 178.0
+          },
+          "SUCCESSFUL": {
+            "precision": 0.871499176276771,
+            "recall": 0.9697525206232814,
+            "f1-score": 0.9180043383947939,
+            "support": 1091.0
+          },
+          "UNSTABLE": {
+            "precision": 0.7018633540372671,
+            "recall": 0.48917748917748916,
+            "f1-score": 0.576530612244898,
+            "support": 231.0
+          },
+          "accuracy": 0.8306666666666667,
+          "macro avg": {
+            "precision": 0.724454176771346,
+            "recall": 0.6267594414691707,
+            "f1-score": 0.6631948185300622,
+            "support": 1500.0
+          },
+          "weighted avg": {
+            "precision": 0.8131573574003772,
+            "recall": 0.8306666666666667,
+            "f1-score": 0.8152267443323199,
+            "support": 1500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            75,
+            75,
+            28
+          ],
+          [
+            13,
+            1058,
+            20
+          ],
+          [
+            37,
+            81,
+            113
+          ]
+        ],
+        "classes": [
+          "INCOMPLETE_OR_FAILED",
+          "SUCCESSFUL",
+          "UNSTABLE"
+        ]
+      },
+      "test": {
+        "accuracy": 0.816,
+        "macro_f1": 0.6356,
+        "weighted_f1": 0.798,
+        "roc_auc_not_successful": 0.8859,
+        "majority_baseline_accuracy": 0.7227,
+        "classification_report": {
+          "INCOMPLETE_OR_FAILED": {
+            "precision": 0.5968992248062015,
+            "recall": 0.39690721649484534,
+            "f1-score": 0.47678018575851394,
+            "support": 194.0
+          },
+          "SUCCESSFUL": {
+            "precision": 0.8640856672158155,
+            "recall": 0.9677121771217713,
+            "f1-score": 0.9129677980852916,
+            "support": 1084.0
+          },
+          "UNSTABLE": {
+            "precision": 0.6242038216560509,
+            "recall": 0.44144144144144143,
+            "f1-score": 0.5171503957783641,
+            "support": 222.0
+          },
+          "accuracy": 0.816,
+          "macro avg": {
+            "precision": 0.6950629045593559,
+            "recall": 0.602020278352686,
+            "f1-score": 0.6356327932073899,
+            "support": 1500.0
+          },
+          "weighted avg": {
+            "precision": 0.7940270408546602,
+            "recall": 0.816,
+            "f1-score": 0.7979732246829364,
+            "support": 1500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            77,
+            84,
+            33
+          ],
+          [
+            9,
+            1049,
+            26
+          ],
+          [
+            43,
+            81,
+            98
+          ]
+        ],
+        "classes": [
+          "INCOMPLETE_OR_FAILED",
+          "SUCCESSFUL",
+          "UNSTABLE"
+        ]
+      },
+      "artifact": "experiment_model_pre_run.joblib"
+    },
+    "experiment_outcome_in_situ": {
+      "validation": {
+        "accuracy": 0.8767,
+        "macro_f1": 0.7847,
+        "weighted_f1": 0.8748,
+        "roc_auc_not_successful": 0.9476,
+        "majority_baseline_accuracy": 0.7273,
+        "classification_report": {
+          "INCOMPLETE_OR_FAILED": {
+            "precision": 0.8523489932885906,
+            "recall": 0.7134831460674157,
+            "f1-score": 0.7767584097859327,
+            "support": 178.0
+          },
+          "SUCCESSFUL": {
+            "precision": 0.9278717720391808,
+            "recall": 0.9550870760769936,
+            "f1-score": 0.941282746160795,
+            "support": 1091.0
+          },
+          "UNSTABLE": {
+            "precision": 0.6403508771929824,
+            "recall": 0.6320346320346321,
+            "f1-score": 0.6361655773420479,
+            "support": 231.0
+          },
+          "accuracy": 0.8766666666666667,
+          "macro avg": {
+            "precision": 0.8068572141735846,
+            "recall": 0.7668682847263472,
+            "f1-score": 0.7847355777629251,
+            "support": 1500.0
+          },
+          "weighted avg": {
+            "precision": 0.8746315178211295,
+            "recall": 0.8766666666666667,
+            "f1-score": 0.8747711475795577,
+            "support": 1500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            127,
+            16,
+            35
+          ],
+          [
+            2,
+            1042,
+            47
+          ],
+          [
+            20,
+            65,
+            146
+          ]
+        ],
+        "classes": [
+          "INCOMPLETE_OR_FAILED",
+          "SUCCESSFUL",
+          "UNSTABLE"
+        ]
+      },
+      "test": {
+        "accuracy": 0.8653,
+        "macro_f1": 0.7583,
+        "weighted_f1": 0.8638,
+        "roc_auc_not_successful": 0.9608,
+        "majority_baseline_accuracy": 0.7227,
+        "classification_report": {
+          "INCOMPLETE_OR_FAILED": {
+            "precision": 0.8280254777070064,
+            "recall": 0.6701030927835051,
+            "f1-score": 0.7407407407407407,
+            "support": 194.0
+          },
+          "SUCCESSFUL": {
+            "precision": 0.9290206648697215,
+            "recall": 0.9538745387453874,
+            "f1-score": 0.9412835685025034,
+            "support": 1084.0
+          },
+          "UNSTABLE": {
+            "precision": 0.5826086956521739,
+            "recall": 0.6036036036036037,
+            "f1-score": 0.5929203539823009,
+            "support": 222.0
+          },
+          "accuracy": 0.8653333333333333,
+          "macro avg": {
+            "precision": 0.7798849460763005,
+            "recall": 0.7425270783774988,
+            "f1-score": 0.7583148877418484,
+            "support": 1500.0
+          },
+          "weighted avg": {
+            "precision": 0.8646896492191466,
+            "recall": 0.8653333333333333,
+            "f1-score": 0.8637889403629921,
+            "support": 1500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            130,
+            18,
+            46
+          ],
+          [
+            0,
+            1034,
+            50
+          ],
+          [
+            27,
+            61,
+            134
+          ]
+        ],
+        "classes": [
+          "INCOMPLETE_OR_FAILED",
+          "SUCCESSFUL",
+          "UNSTABLE"
+        ]
+      },
+      "artifact": "experiment_model_in_situ.joblib"
+    },
+    "yield_prediction": {
+      "validation": {
+        "mae": 4.7216,
+        "rmse": 6.7875,
+        "r2_score": 0.5909,
+        "samples": 1500
+      },
+      "test": {
+        "mae": 4.7075,
+        "rmse": 6.7621,
+        "r2_score": 0.6114,
+        "samples": 1500
+      },
+      "artifact": "yield_model.joblib"
+    },
+    "sensor_anomaly": {
+      "validation": {
+        "accuracy": 0.99,
+        "macro_f1": 0.9321,
+        "weighted_f1": 0.9881,
+        "classification_report": {
+          "COMBINED_THERMAL_RUNAWAY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 13.0
+          },
+          "EQUIPMENT_VIBRATION_HIGH": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 16.0
+          },
+          "GAS_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11.0
+          },
+          "HUMIDITY_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1-score": 0.9473684210526315,
+            "support": 20.0
+          },
+          "NONE": {
+            "precision": 0.9899641577060931,
+            "recall": 1.0,
+            "f1-score": 0.9949567723342939,
+            "support": 1381.0
+          },
+          "PH_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 13.0
+          },
+          "PRESSURE_LEAK_FAULT": {
+            "precision": 0.95,
+            "recall": 1.0,
+            "f1-score": 0.9743589743589743,
+            "support": 19.0
+          },
+          "PRESSURE_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+          },
+          "TEMPERATURE_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 0.3684210526315789,
+            "f1-score": 0.5384615384615384,
+            "support": 19.0
+          },
+          "accuracy": 0.99,
+          "macro avg": {
+            "precision": 0.9933293508562326,
+            "recall": 0.9048245614035088,
+            "f1-score": 0.9320532266156412,
+            "support": 1500.0
+          },
+          "weighted avg": {
+            "precision": 0.9901270011947431,
+            "recall": 0.99,
+            "f1-score": 0.9881286182833128,
+            "support": 1500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            13,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            11,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            18,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1381,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            13,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "classes": [
+          "COMBINED_THERMAL_RUNAWAY",
+          "EQUIPMENT_VIBRATION_HIGH",
+          "GAS_SENSOR_DRIFT",
+          "HUMIDITY_SENSOR_DRIFT",
+          "NONE",
+          "PH_SENSOR_DRIFT",
+          "PRESSURE_LEAK_FAULT",
+          "PRESSURE_SENSOR_DRIFT",
+          "TEMPERATURE_SENSOR_DRIFT"
+        ]
+      },
+      "test": {
+        "accuracy": 0.9907,
+        "macro_f1": 0.9327,
+        "weighted_f1": 0.9887,
+        "classification_report": {
+          "COMBINED_THERMAL_RUNAWAY": {
+            "precision": 1.0,
+            "recall": 0.9375,
+            "f1-score": 0.967741935483871,
+            "support": 16.0
+          },
+          "EQUIPMENT_VIBRATION_HIGH": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10.0
+          },
+          "GAS_SENSOR_DRIFT": {
+            "precision": 0.9333333333333333,
+            "recall": 1.0,
+            "f1-score": 0.9655172413793104,
+            "support": 14.0
+          },
+          "HUMIDITY_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9655172413793104,
+            "support": 15.0
+          },
+          "NONE": {
+            "precision": 0.9907407407407407,
+            "recall": 1.0,
+            "f1-score": 0.9953488372093023,
+            "support": 1391.0
+          },
+          "PH_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "PRESSURE_LEAK_FAULT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 15.0
+          },
+          "PRESSURE_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 12.0
+          },
+          "TEMPERATURE_SENSOR_DRIFT": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 18.0
+          },
+          "accuracy": 0.9906666666666667,
+          "macro avg": {
+            "precision": 0.9915637860082305,
+            "recall": 0.9115740740740742,
+            "f1-score": 0.9326805839390881,
+            "support": 1500.0
+          },
+          "weighted avg": {
+            "precision": 0.9907913580246912,
+            "recall": 0.9906666666666667,
+            "f1-score": 0.9886760690172542,
+            "support": 1500.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            15,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            14,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            14,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1391,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "classes": [
+          "COMBINED_THERMAL_RUNAWAY",
+          "EQUIPMENT_VIBRATION_HIGH",
+          "GAS_SENSOR_DRIFT",
+          "HUMIDITY_SENSOR_DRIFT",
+          "NONE",
+          "PH_SENSOR_DRIFT",
+          "PRESSURE_LEAK_FAULT",
+          "PRESSURE_SENSOR_DRIFT",
+          "TEMPERATURE_SENSOR_DRIFT"
+        ]
+      },
+      "artifact": "anomaly_model.joblib"
+    },
+    "predictive_maintenance": {
+      "validation": {
+        "7d_maintenance_forecasting": {
+          "roc_auc": 0.9256,
+          "pr_auc": 0.5121,
+          "f1_score": 0.3976,
+          "confusion_matrix": [
+            [
+              1238,
+              187
+            ],
+            [
+              10,
+              65
+            ]
+          ]
+        },
+        "condition_diagnosis": {
+          "accuracy": 0.8,
+          "macro_f1": 0.7466,
+          "confusion_matrix": [
+            [
+              713,
+              52,
+              0,
+              0
+            ],
+            [
+              141,
+              441,
+              78,
+              0
+            ],
+            [
+              0,
+              29,
+              30,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              16
+            ]
+          ],
+          "classes": [
+            "HEALTHY",
+            "MONITOR",
+            "SERVICE_DUE",
+            "FAULT_SIMULATED"
+          ]
+        }
+      },
+      "test": {
+        "7d_maintenance_forecasting": {
+          "roc_auc": 0.927,
+          "pr_auc": 0.4264,
+          "f1_score": 0.4044,
+          "confusion_matrix": [
+            [
+              1212,
+              203
+            ],
+            [
+              12,
+              73
+            ]
+          ]
+        },
+        "condition_diagnosis": {
+          "accuracy": 0.7967,
+          "macro_f1": 0.7563,
+          "confusion_matrix": [
+            [
+              665,
+              67,
+              0,
+              0
+            ],
+            [
+              122,
+              483,
+              78,
+              0
+            ],
+            [
+              0,
+              38,
+              37,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              10
+            ]
+          ],
+          "classes": [
+            "HEALTHY",
+            "MONITOR",
+            "SERVICE_DUE",
+            "FAULT_SIMULATED"
+          ]
+        }
+      },
+      "artifact": "maintenance_model.joblib"
+    },
+    "gas_monitoring": {
+      "validation": {
+        "mae": 10.8822,
+        "rmse": 33.1596,
+        "r2_score": 0.5855
+      },
+      "test": {
+        "mae": 11.4182,
+        "rmse": 35.3338,
+        "r2_score": 0.5989
+      },
+      "artifact": "gas_model.joblib"
+    }
+  }
+}

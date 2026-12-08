@@ -1,0 +1,280 @@
+{
+  "timestamp_utc": "2026-11-29T17:23:04Z",
+  "overall_status": "PASS",
+  "passed_checks": 21,
+  "failed_checks": 0,
+  "warning_checks": 0,
+  "not_verifiable_checks": 1,
+  "checks": {
+    "primary_dimensions": {
+      "status": "PASS",
+      "details": {
+        "expected_rows": 10000,
+        "actual_rows": 10000,
+        "expected_cols": 50,
+        "actual_cols": 50
+      }
+    },
+    "column_schema_integrity": {
+      "status": "PASS",
+      "details": {
+        "exact_match": true,
+        "missing_columns": [],
+        "extra_columns": []
+      }
+    },
+    "identifier_uniqueness": {
+      "status": "PASS",
+      "details": {
+        "total_records": 10000,
+        "unique_reaction_ids": 10000,
+        "unique_run_sequences": 10000
+      }
+    },
+    "duplicate_record_audit": {
+      "status": "PASS",
+      "details": {
+        "duplicate_rows_detected": 0
+      }
+    },
+    "timestamp_format_integrity": {
+      "status": "PASS",
+      "details": {
+        "invalid_timestamp_formats": 0
+      }
+    },
+    "missing_values_audit": {
+      "status": "PASS",
+      "details": {
+        "esterification_runs": 936,
+        "pH_measured_missing": 936,
+        "non_aqueous_policy_compliant": true,
+        "unexpected_missing_fields": {}
+      }
+    },
+    "categorical_domain_integrity": {
+      "status": "PASS",
+      "details": {
+        "category_errors": 0,
+        "equipment_errors": 0,
+        "anomaly_errors": 0,
+        "maintenance_errors": 0,
+        "outcome_errors": 0,
+        "digital_twin_errors": 0,
+        "record_type_errors": 0,
+        "data_source_errors": 0
+      }
+    },
+    "seed_record_preservation": {
+      "status": "PASS",
+      "details": {
+        "verified_seed_rows": 120,
+        "original_measurements_mismatches": 0,
+        "provenance_reclassified_honestly": true
+      }
+    },
+    "raw_wetlab_source_verification": {
+      "status": "NOT VERIFIABLE",
+      "details": {
+        "seed_source_archive": "synthetic_chemical_lab_reactions.csv",
+        "seed_source_notes": "Annotated in source dataset as 'Synthetic demonstration row' with original record_type 'SYNTHETIC_MOCK'",
+        "independent_wetlab_audit": "No primary wet-lab instrument logs, notebook entries, or physical sensor archives are available to corroborate physical experimentation",
+        "honest_classification": "Seed records (SIM-RXN-0001 to SIM-RXN-0120) are preserved as SYNTHETIC_DEMO_SEED demonstration benchmark data, not physical wet-lab measurements"
+      }
+    },
+    "provenance_classification_integrity": {
+      "status": "PASS",
+      "details": {
+        "synthetic_seed_records": 120,
+        "synthetic_extension_records": 9880,
+        "first_120_rows_honest_classification": true,
+        "extension_rows_honest_classification": true,
+        "total_records": 10000
+      }
+    },
+    "outcome_generation_ast_audit": {
+      "status": "PASS",
+      "details": {
+        "forbidden_fields_monitored": [
+          "anomaly_injected_label",
+          "anomaly_type_simulated",
+          "digital_twin_state",
+          "gas_sensor_status",
+          "humidity_sensor_status",
+          "maintenance_condition_label",
+          "maintenance_event_within_7d",
+          "pH_sensor_status",
+          "pressure_sensor_status",
+          "sensor_status_overall",
+          "simulation_scenario",
+          "temperature_sensor_status",
+          "vibration_sensor_status"
+        ],
+        "scripts_audited": {
+          "generate_dataset.py": {
+            "function_present": true,
+            "forbidden_fields_accessed": [],
+            "direct_anomaly_branching_detected": false,
+            "unified_outcome_call_present": true,
+            "script_ast_pass": true
+          },
+          "repair_dataset.py": {
+            "function_present": true,
+            "forbidden_fields_accessed": [],
+            "direct_anomaly_branching_detected": false,
+            "unified_outcome_call_present": true,
+            "script_ast_pass": true
+          }
+        },
+        "causal_independence_verified": true
+      }
+    },
+    "outcome_perturbation_invariance": {
+      "status": "PASS",
+      "details": {
+        "tested_records": 100,
+        "mismatches": 0,
+        "perturbation_invariance_rate": "100.0%",
+        "tested_fields_perturbed": [
+          "anomaly_injected_label",
+          "anomaly_type_simulated",
+          "simulation_scenario",
+          "digital_twin_state",
+          "sensor_status_overall",
+          "temperature_sensor_status",
+          "pressure_sensor_status",
+          "vibration_sensor_status"
+        ],
+        "mismatch_samples": []
+      }
+    },
+    "outcome_and_state_decoupling": {
+      "status": "PASS",
+      "details": {
+        "contingency_matrix_counts": {
+          "SUCCESSFUL": {
+            "normal_NO": 7147,
+            "anomalous_YES": 178,
+            "total": 7325
+          },
+          "UNSTABLE": {
+            "normal_NO": 1402,
+            "anomalous_YES": 66,
+            "total": 1468
+          },
+          "INCOMPLETE_OR_FAILED": {
+            "normal_NO": 664,
+            "anomalous_YES": 543,
+            "total": 1207
+          }
+        },
+        "conditional_probabilities_given_anomaly": {
+          "P(SUCCESSFUL|NO)": "77.58%",
+          "P(UNSTABLE|NO)": "15.22%",
+          "P(INCOMPLETE_OR_FAILED|NO)": "7.21%",
+          "P(SUCCESSFUL|YES)": "22.62%",
+          "P(UNSTABLE|YES)": "8.39%",
+          "P(INCOMPLETE_OR_FAILED|YES)": "69.00%"
+        },
+        "posterior_probabilities_given_outcome": {
+          "P(YES|SUCCESSFUL)": "2.43%",
+          "P(YES|UNSTABLE)": "4.50%",
+          "P(YES|INCOMPLETE_OR_FAILED)": "44.99%"
+        },
+        "all_matrix_cells_populated": true,
+        "is_distribution_non_degenerate": true,
+        "causal_mechanism": "Unified physical process tolerance evaluation; zero anomaly-flag branching"
+      }
+    },
+    "scenario_anomaly_alignment": {
+      "status": "PASS",
+      "details": {
+        "mismatches_detected": 0,
+        "sample_mismatches": []
+      }
+    },
+    "maintenance_split_sufficiency": {
+      "status": "PASS",
+      "details": {
+        "train_positive_count": 390,
+        "train_positive_rate": "5.57%",
+        "val_positive_count": 75,
+        "val_positive_rate": "5.00%",
+        "test_positive_count": 85,
+        "test_positive_rate": "5.67%",
+        "evaluation_suitability": "SUFFICIENT FOR RELIABLE EVALUATION"
+      }
+    },
+    "maintenance_feature_target_separation": {
+      "status": "PASS",
+      "details": {
+        "data_dictionary_target_designation": {
+          "maintenance_condition_label": {
+            "description": "Current equipment diagnostic maintenance condition label (HEALTHY, MONITOR, SERVICE_DUE, FAULT_SIMULATED). Concurrently observed diagnostic target; excluded as feature for future forecasting",
+            "target_designated": true
+          },
+          "maintenance_event_within_7d": {
+            "description": "Binary predictive maintenance target (NO, YES)",
+            "target_designated": true
+          }
+        },
+        "input_sensor_target_leakage_detected": false,
+        "separation_verified": true
+      }
+    },
+    "target_leakage_and_plausibility": {
+      "status": "PASS",
+      "details": {
+        "vibration_maintenance_correlation": 0.508,
+        "target_leakage_detected": false,
+        "is_correlation_realistic_and_plausible": true,
+        "note": "Realistic physical correlation indicates wear accumulation without deterministic data leakage"
+      }
+    },
+    "model_splits_disjointness": {
+      "status": "PASS",
+      "details": {
+        "train_rows": 7000,
+        "val_rows": 1500,
+        "test_rows": 1500,
+        "total_split_rows": 10000,
+        "id_overlaps": 0
+      }
+    },
+    "chronological_sequence_monotonicity": {
+      "status": "PASS",
+      "details": {
+        "start_timestamp": "2026-01-01T08:00:00.000Z",
+        "end_timestamp": "2026-11-21T11:02:00.000Z",
+        "strictly_monotonic": true
+      }
+    },
+    "xlsx_companion_parity": {
+      "status": "PASS",
+      "details": {
+        "xlsx_rows": 10000,
+        "xlsx_cols": 50,
+        "sample_cell_diffs": 0
+      }
+    },
+    "data_dictionary_consistency": {
+      "status": "PASS",
+      "details": {
+        "columns_covered": 50,
+        "expected_columns": 50,
+        "exact_column_order_match": true,
+        "reaction_duration_type": "integer",
+        "all_descriptions_populated": true
+      }
+    },
+    "backup_isolation": {
+      "status": "PASS",
+      "details": {
+        "backup_path": "C:\\Users\\yashh\\OneDrive\\Desktop\\AI-SMART-CHEM-LAB\\backup_pre_patch_20261024_2317\\data\\processed\\smart_chem_lab_dataset.csv",
+        "backup_size_bytes": 2730203,
+        "canonical_size_bytes": 5749392,
+        "is_isolated_and_distinct": true
+      }
+    }
+  }
+}

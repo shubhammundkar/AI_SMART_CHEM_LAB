@@ -1,0 +1,9 @@
+{
+  "login": "PASSED",
+  "navigation": "PASSED",
+  "station_dropdown_populated_8_stations": "PASSED",
+  "dropdown_selection_live_telemetry": "PASSED",
+  "all_8_stations_selectable_and_autorotate_disabled": "PASSED",
+  "acceptance_fault_injection_beacon_and_telemetry": "PASSED",
+  "acceptance_clear_faults_and_restoration": "PASSED"
+}

@@ -1,0 +1,47 @@
+{
+  "login": {
+    "status": "PASSED",
+    "user": "admin"
+  },
+  "navigation": {
+    "status": "PASSED",
+    "details": {
+      "activePage": "experiments",
+      "modalExists": true,
+      "tableContainer": true
+    }
+  },
+  "catalog_verification": {
+    "status": "PASSED",
+    "category_count": 12
+  },
+  "wizard_cascading": {
+    "status": "PASSED",
+    "esterification_ph_disabled": true,
+    "acid_base_ph_enabled": true
+  },
+  "safety_pre_check": {
+    "status": "PASSED",
+    "violation_blocked": true,
+    "safe_allowed": true
+  },
+  "wizard_ai_prediction": {
+    "status": "PASSED",
+    "summary": "AI Pre-Run Inference Assessment\nMODE: PRE_RUN\nSUCCESSFUL\n\nModel Confidence: 80.7"
+  },
+  "experiment_execution": {
+    "status": "PASSED",
+    "state": "Running"
+  },
+  "multi_station_concurrency": {
+    "status": "PASSED",
+    "busy_rejected": true,
+    "concurrent_started": true
+  },
+  "halt_and_outcome_evaluation": {
+    "status": "PASSED",
+    "final_status": "Halted",
+    "actual_outcome": "INCOMPLETE_OR_FAILED",
+    "actual_yield": "55.3%"
+  }
+}

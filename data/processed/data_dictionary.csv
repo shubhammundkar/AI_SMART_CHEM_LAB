@@ -1,0 +1,51 @@
+column_name,data_type,units,description,feature_area
+record_type,string,N/A,"Provenance classification: SYNTHETIC_SEED (120 educational demonstration records) vs SYNTHETIC_EXTENSION (9,880 generated simulation records)",Provenance
+reaction_id,string,N/A,Unique reaction run identifier (SIM-RXN-XXXXX),Reaction History
+recorded_at_utc,timestamp,UTC,ISO 8601 observation timestamp in UTC,Sensor Simulation / History
+run_sequence,integer,count,Sequential integer index of reaction run (1-10000),Reaction History
+reaction_name,string,N/A,Descriptive chemical reaction title,Reaction History
+reaction_category,string,N/A,Standardized chemical reaction category key,Dashboard / ML Outcome
+reactants,string,N/A,Stoichiometric chemical formula reactants,Reaction History
+products,string,N/A,Stoichiometric chemical formula products,Reaction History
+temperature_setpoint_degC,float,°C,Target reactor temperature setpoint,Digital Twin / Control
+temperature_sensor_degC,float,°C,Observed RTD sensor temperature,Sensor Simulation / Safety
+temperature_sensor_status,string,N/A,"Hardware sensor status (OK, DEGRADED)",Anomaly Detection
+pH_measured,float,pH,Observed aqueous pH (blank strictly for non-aqueous esterification; NOT_APPLICABLE),Sensor Simulation / Safety
+pH_sensor_status,string,N/A,"pH sensor status (OK, DEGRADED, NOT_APPLICABLE)",Anomaly Detection
+pressure_absolute_kPa,float,kPa,Vessel absolute internal pressure,Sensor Simulation / Safety
+pressure_sensor_status,string,N/A,"Pressure transducer health status (OK, DEGRADED)",Anomaly Detection
+relative_humidity_pct,float,%,Relative humidity reading,Sensor Simulation
+humidity_sensor_status,string,N/A,"Humidity sensor health status (OK, DEGRADED)",Anomaly Detection
+gas_marker_concentration_ppm,float,ppm,Generic off-gas or headspace concentration marker,Sensor Simulation / Safety
+gas_sensor_status,string,N/A,"Gas sensor array status (OK, DEGRADED)",Anomaly Detection
+reaction_duration_s,integer,seconds,Total execution duration of reaction cycle in integer seconds,Reaction History
+equipment_id,string,N/A,Station equipment identifier (EQ-LAB-01 to EQ-LAB-08),Digital Twin / Maintenance
+equipment_type,string,N/A,Descriptive equipment classification,Digital Twin / Equipment
+equipment_runtime_hours,float,hours,Cumulative operating runtime hours of station,Predictive Maintenance
+equipment_run_count,integer,cycles,Cumulative batch cycles processed by station,Predictive Maintenance
+pump_vibration_rms_mm_s,float,mm/s RMS,Pump mechanical vibration velocity RMS (mm/s),Predictive Maintenance
+vibration_sensor_status,string,N/A,"Accelerometer hardware health status (OK, DEGRADED)",Predictive Maintenance
+motor_current_A,float,A,Electrical motor operating current,Predictive Maintenance
+sensor_status_overall,string,N/A,"Aggregated sensor array state (OK, DEGRADED)",Safety / Anomaly Detection
+maintenance_condition_label,string,N/A,"Current equipment diagnostic maintenance condition label (HEALTHY, MONITOR, SERVICE_DUE, FAULT_SIMULATED). Concurrently observed diagnostic target; excluded as feature for future forecasting",Predictive Maintenance
+maintenance_event_within_7d,string,N/A,"Binary predictive maintenance target (NO, YES)",ML Target (Maintenance)
+threshold_temperature_label,string,N/A,"Temperature demo band label (WITHIN_DEMO_BAND, DEMO_WATCH, DEMO_HIGH)",Safety Monitoring
+threshold_pH_label,string,N/A,"pH demo band label (WITHIN_DEMO_BAND, DEMO_WATCH, DEMO_HIGH, NOT_APPLICABLE)",Safety Monitoring
+threshold_pressure_label,string,N/A,"Pressure demo band label (WITHIN_DEMO_BAND, DEMO_WATCH, DEMO_HIGH)",Safety Monitoring
+threshold_humidity_label,string,N/A,"Humidity demo band label (WITHIN_DEMO_BAND, DEMO_WATCH, DEMO_HIGH)",Safety Monitoring
+threshold_gas_label,string,N/A,"Gas marker demo band label (WITHIN_DEMO_BAND, DEMO_WATCH, DEMO_HIGH)",Safety Monitoring
+demo_threshold_label,string,N/A,Highest severity demo threshold across all channels,Safety Monitoring / Alerts
+anomaly_injected_label,string,N/A,"Ground truth anomaly indicator (NO, YES)",ML Target (Anomaly)
+anomaly_type_simulated,string,N/A,"Simulated fault category (NONE, or specific anomaly key)",Anomaly Detection
+data_generation_seed,integer,N/A,Deterministic PRNG seed used for generation,Provenance
+record_notes,string,N/A,Educational synthetic dataset disclaimer notice,Documentation
+experiment_outcome,string,N/A,"Process-driven chemical reaction outcome target (SUCCESSFUL, UNSTABLE, INCOMPLETE_OR_FAILED)",ML Target (Outcome)
+digital_twin_state,string,N/A,"Virtual laboratory equipment state (OPERATIONAL, MONITORING, MAINTENANCE_DUE, FAULT_ACTIVE)",Digital Twin
+data_source,string,N/A,Provenance archive origin: SYNTHETIC_DEMO_SEED vs SYNTHETIC_SIMULATION_EXTENSION,Provenance
+simulation_scenario,string,N/A,Operational scenario modeled,Operational Context
+reactant_concentration_M,float,M,Primary reactant concentration in molarity (mol/L),Recipe / ML Input
+catalyst_loading_pct,float,%,Catalyst loading percentage by weight/volume,Recipe / ML Input
+stirring_rpm,float,rpm,Agitator rotational speed in revolutions per minute,Recipe / ML Input
+reactant_volume_mL,float,mL,Total reagent reaction volume in milliliters,Recipe / ML Input
+optimal_temperature_degC,float,°C,Thermodynamic optimal reaction temperature setpoint,Recipe / Domain Knowledge
+yield_pct,float,%,Simulated product reaction yield percentage (0-100%),ML Target (Yield)
