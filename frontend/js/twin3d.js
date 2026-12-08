@@ -885,6 +885,48 @@ const Twin3D = (() => {
       if (beacon) {
         beacon.visible = stationGroup.userData.hasFault;
       }
+
+      // 3. Live Liquid Color (pH + Thermal State) & Gas Bubble Intensity
+      const tel = eq.telemetry || {};
+      const tempVal = Number(tel.temperature ?? 25.0);
+      const phVal = tel.pH != null ? Number(tel.pH) : null;
+      const gasVal = Number(tel.gas ?? 15.0);
+      stationGroup.userData.gasLevel = gasVal;
+
+      const liquid = stationGroup.userData.liquid;
+      if (liquid && liquid.material) {
+        let liqColor = 0x38bdf8; // Neutral Cyan-Blue
+        if (tempVal >= 70.0) {
+          liqColor = 0xef4444; // Hot / Thermal Alert Red
+        } else if (phVal !== null) {
+          if (phVal < 5.5) liqColor = 0xf97316;      // Acidic Orange
+          else if (phVal > 8.5) liqColor = 0xa855f7; // Basic Violet
+          else liqColor = 0x06b6d4;                  // Neutral Teal-Cyan
+        }
+        liquid.material.color.setHex(liqColor);
+        if (liquid.material.emissive) {
+          liquid.material.emissive.setHex(stationGroup.userData.isRunning ? liqColor : 0x000000);
+          liquid.material.emissiveIntensity = tempVal >= 70.0 ? 0.45 : (stationGroup.userData.isRunning ? 0.18 : 0.0);
+        }
+
+        // Lazily create rising 3D gas bubbles inside the liquid vessel
+        if (!stationGroup.userData.bubbles) {
+          const bubbles = [];
+          const bGeo = new THREE.SphereGeometry(0.032, 8, 8);
+          const bMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
+          for (let i = 0; i < 10; i++) {
+            const b = new THREE.Mesh(bGeo, bMat);
+            const angle = (i / 10) * Math.PI * 2;
+            const rad = 0.08 + (i % 3) * 0.08;
+            b.position.set(Math.cos(angle) * rad, 0.32 + (i % 4) * 0.1, Math.sin(angle) * rad);
+            b.userData.offset = i * 0.37;
+            b.visible = false;
+            stationGroup.add(b);
+            bubbles.push(b);
+          }
+          stationGroup.userData.bubbles = bubbles;
+        }
+      }
     });
 
     // Refresh selection highlight
@@ -1048,6 +1090,19 @@ const Twin3D = (() => {
       // Gentle oscillation on liquid level
       if (group.userData.isRunning && group.userData.liquid) {
         group.userData.liquid.scale.y = 1.0 + Math.sin(time * 3) * 0.02;
+      }
+
+      // Rising 3D gas bubbles when reaction is running
+      if (group.userData.bubbles) {
+        const showBubbles = Boolean(group.userData.isRunning);
+        const speed = 0.006 + Math.min(0.025, ((group.userData.gasLevel || 15) / 300) * 0.02);
+        group.userData.bubbles.forEach((b) => {
+          b.visible = showBubbles;
+          if (showBubbles) {
+            b.position.y += speed;
+            if (b.position.y > 0.78) b.position.y = 0.30;
+          }
+        });
       }
 
       // Flashing Emergency Beacon when station has an active fault
