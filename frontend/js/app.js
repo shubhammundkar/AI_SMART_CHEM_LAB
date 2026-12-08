@@ -83,6 +83,13 @@ function showPage(pageId) {
         window.DigitalTwinModule.syncWithBackend();
       }
     }, 50);
+  } else if (pageId === "scada") {
+    setTimeout(() => {
+      if (window.Reactor3D) {
+        window.Reactor3D.init("scada-reactor-3d");
+        window.Reactor3D.onResize();
+      }
+    }, 50);
   }
 
   // Scroll to top of main content

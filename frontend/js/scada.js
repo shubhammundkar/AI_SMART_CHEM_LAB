@@ -171,6 +171,9 @@ window.ScadaModule = (function () {
     ventBtn.style.background = st.vent_valve_open ? "#fef3c7" : "";
 
     renderChart(st.history || []);
+    if (window.Reactor3D) {
+      window.Reactor3D.updateFromScada(st);
+    }
   }
 
   function renderChart(history) {
@@ -206,9 +209,18 @@ window.ScadaModule = (function () {
   }
 
   function init() {
+    if (window.Reactor3D) {
+      window.Reactor3D.init("scada-reactor-3d");
+    }
     fetchState();
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = setInterval(fetchState, 2000);
+
+    document.getElementById("scada-dose-btn")?.addEventListener("click", () => {
+      if (window.Reactor3D) window.Reactor3D.triggerPour(0x38bdf8, 100);
+      sendControlUpdate({ feed_pump_pct: 100 });
+      if (window.showToast) window.showToast("Dosing reagent stream into reactor vessel...", "info");
+    });
 
     document.getElementById("scada-eq-select")?.addEventListener("change", renderStation);
     document.getElementById("scada-rxn-select")?.addEventListener("change", onReactionSelectChange);
