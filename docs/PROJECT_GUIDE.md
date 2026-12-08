@@ -1,90 +1,82 @@
-# AI-SMART-CHEM-LAB — Complete Project Guide
+# AI-SMART-CHEM-LAB — Project Explanation & Walkthrough Guide
 
-## 1. What This Project Is
-**AI-SMART-CHEM-LAB** is an **AI-Powered Digital Twin and Industrial Process Simulator for a Smart Chemistry Laboratory**. It replicates 8 physical chemical reactor stations (`EQ-LAB-01` through `EQ-LAB-08`) in software, combining real-time IoT sensor simulation, 3D WebGL visualization, stoichiometric & kinetic chemical modeling, live SCADA/PID control with safety interlocks, scikit-learn predictive analytics, and automated PDF/CSV reporting.
+## 1. What Is This Project? (How to Explain It in 30 Seconds)
+"So basically, **AI-SMART-CHEM-LAB** is a **software-based Digital Twin of a real chemistry lab**. Instead of needing physical reactors and expensive sensors to test reactions or detect hazards, we built a virtual lab with **8 reactor stations** running in real time. It streams live IoT-style sensor data every 2 seconds, predicts reaction outcomes and equipment failures using **4 Machine Learning models**, lets you mix chemicals to **minimize chemical wastage**, lets you control reactions live in a **SCADA control room**, shows everything in a **3D lab view**, and generates **PDF/CSV reports** automatically."
 
-### Core Project Outcomes
-1. **AI-Powered Digital Twin**: Real-time 3D virtual representation of 8 laboratory stations with live status rings, spinning agitators, pH/temperature-reactive liquid colors, rising gas bubbles, and fault beacons.
-2. **Real-Time IoT Sensor Monitoring**: Continuous 2-second streaming of temperature (`°C`), `pH`, humidity (`%`), pressure (`kPa`/`bar`), gas concentration (`ppm`), pump vibration (`mm/s`), and motor current (`A`).
-3. **AI Predictive Analytics**: 4 trained scikit-learn models forecasting reaction outcomes, chemical yield `%`, 9-class sensor anomalies, 7-day predictive maintenance risk, and headspace gas levels.
-4. **Early Safety Alerts & Interlocks**: Real-time threshold monitoring (`INFO`, `WARNING`, `CRITICAL` alerts) plus automated SCADA Safety Instrumented System (SIS) trips (`> 85 °C` or `> 2.2 bar`).
-5. **Chemical Usage & Wastage Optimization**: Stoichiometry engine that identifies limiting reagents, quantifies excess reagent wastage (`%` and `g`), and generates AI recommendations to minimize chemical waste.
-6. **Interactive Dashboard & Automated Reporting**: Unified web SPA for remote monitoring, data visualization, and one-click PDF/CSV compliance report generation.
-
----
-
-## 2. How It Works (End-to-End Flow)
-1. **Startup (`backend/main.py`)**:
-   - Connects to MySQL 8.0 or automatically falls back to SQLite (`smart_chem_lab.sqlite3`) across 10 relational tables.
-   - Loads pre-trained ML models from `ml/models/` into `ai_engine`.
-   - Seeds the 8 reactor stations, default user accounts (`admin`, `chemist`), and initial telemetry.
-   - Starts the `asyncio` background simulation loop (`background_simulation_loop`), which calls `digital_twin.tick_simulation(db)` every `2.0` seconds.
-2. **Every 2-Second Tick (`backend/services/digital_twin.py`)**:
-   - Advances active **Live SCADA** reactions (`scada_engine.tick_all()`), updating PID loops, conversion `%`, temperature, pH, pressure, gas, and safety interlocks.
-   - Generates multi-channel sensor telemetry (`simulator.py`), evaluates anomalies & safety rules (`safety_engine.py`), and persists readings to the database.
-3. **Frontend SPA (`frontend/index.html` + `frontend/js/`)**:
-   - Polls REST endpoints under `/api/*` using JWT Bearer authentication for mutating actions (`admin` / `Password@123` or `chemist` / `Password@123`) and updates charts, tables, and the 3D scene in real time.
+### Our 6 Project Outcomes (How We Achieved Each One)
+1. **AI-Powered Digital Twin**: We built an interactive 3D lab (`Digital Twin` tab) with 8 reactors where you can see reactions happening live—spinning stirrers, liquid changing color with pH and heat, rising gas bubbles, and red warning beacons.
+2. **Real-Time IoT Sensor Monitoring**: Every 2 seconds, the backend simulates and streams temperature, pH, humidity, pressure, gas concentration (`ppm`), pump vibration, and motor current.
+3. **AI Predictive Analytics**: We trained 4 scikit-learn ML models that predict whether an experiment will succeed or fail, estimate yield %, detect 9 types of sensor anomalies, predict 7-day equipment failure risk, and forecast gas levels.
+4. **Better Lab Safety**: Whenever temperature, pressure, or gas crosses safe limits, the system raises instant `WARNING` or `CRITICAL` alerts—and in `Live SCADA`, automatic safety interlocks (`> 85 °C` or `> 2.2 bar`) cut the feed pump and turn on cooling/venting automatically.
+5. **Less Chemical Wastage**: In `Process Simulator`, you can mix chemicals and the system calculates the limiting reagent, shows exact wastage % from excess chemicals, and gives AI suggestions to optimize usage.
+6. **Interactive Dashboard & Auto Reports**: Everything runs in one clean web app where you can monitor live charts, control reactors remotely, and download PDF or CSV reports with one click.
 
 ---
 
-## 3. Page-by-Page Guide (What Every Tab Does)
-
-### 1. `Dashboard` (`frontend/js/dashboard.js`)
-- **Purpose**: High-level command overview of the entire laboratory.
-- **What you can do**: View active station counts, live multi-channel sensor KPIs, recent safety alerts, and real-time Chart.js telemetry trends across all 8 stations.
-
-### 2. `Digital Twin` (`frontend/js/digital-twin.js` + `frontend/js/twin3d.js`)
-- **Purpose**: Live 3D virtual representation of the chemistry laboratory.
-- **What you can do**:
-  - Orbit, zoom, and click any of the 8 3D reactors (`EQ-LAB-01` to `EQ-LAB-08`) to inspect its live telemetry and status.
-  - Watch **live reaction visuals**: spinning impellers, oscillating liquid levels, **pH/temperature liquid colors** (orange for acidic, teal-cyan for neutral, violet for basic, glowing red for `>= 70 °C`), and **rising 3D gas bubbles**.
-  - **Inject / Clear Faults** (e.g., thermal runaway, sensor drift, pressure leak) and see flashing red emergency beacons on the 3D vessels.
-  - Automatically syncs with reactions started in **Live SCADA** and **Experiments**.
-
-### 3. `Experiments` (`frontend/js/experiment.js` + `backend/api/experiments.py`)
-- **Purpose**: Structured batch experiment management across 12 predefined reaction categories.
-- **What you can do**:
-  - Click **+ New Experiment**, choose a reaction category, and tune temperature, duration, concentration (`M`), catalyst `%`, stirring RPM, volume (`mL`), pH, and pressure.
-  - Click **Run AI Prediction** for pre-run outcome (`SUCCESSFUL` / `UNSTABLE` / `INCOMPLETE_OR_FAILED`) and estimated yield `%`.
-  - Click **Run Safety Pre-Check** (required to unlock **Start Experiment & Simulation**), then start, halt, or stop experiments and inspect their history.
-
-### 4. `Process Simulator` (`frontend/js/simulator.js` + `backend/services/chem_engine.py`)
-- **Purpose**: Custom chemical mixing, stoichiometry, kinetics, and **wastage optimization**.
-- **What you can do**:
-  - Charge any combination of **19 built-in reagents** (`HCl`, `NaOH`, `H2SO4`, `H2O2`, `C2H5OH`, `CH3COOH`, `KMnO4`, etc.) or add a **custom chemical formula & molar mass** in `mL`, `g`, or `mol`.
-  - Load one-click presets (**HCl + NaOH**, **Wastage Optimizer Demo**, **Esterification**, **H2O2 + MnO2**, **Hazard Demo**).
-  - Inspect **balanced equation**, **limiting reagent**, **theoretical vs. actual yield (`%` and `g`)**, **chemical wastage `%`**, **heat released (`kJ`) & peak temperature**, **equilibrium pH**, **gas evolved (`L` / `ppm`)**, **mass balance table**, **Chart.js kinetic/thermal curves**, and **AI optimization recommendations**.
-  - Click **Deploy & Run on Digital Twin Reactor** (when signed in) or **Emergency Quench Reactor**.
-
-### 5. `Live SCADA` (`frontend/js/scada.js` + `backend/services/scada_engine.py`)
-- **Purpose**: Real-time industrial DCS/SCADA control room.
-- **What you can do**:
-  - Select any reactor (`EQ-LAB-01` to `EQ-LAB-08`) and any of the 12 reaction templates with custom initial temperature, pH, and pressure.
-  - Click **Start Live Reaction** and watch live Temperature, pH, Pressure, Gas, Conversion `%`, and the rolling 2s Chart.js graph evolve.
-  - Switch between **AUTO (PID)** and **MANUAL** mode and adjust **Target Temp Setpoint**, **Cooling Jacket Valve (`0–100%`)**, **Heating Power (`0–100%`)**, **Feed Pump (`0–100%`)**, **Agitator Speed (`0–1000 RPM`)**, and **Vent / Purge Valve**.
-  - Observe **Safety Interlocks (SIS)** auto-tripping if `Temp > 85 °C` or `Pressure > 2.2 bar` (and reset them once safe).
-
-### 6. `Equipment` (`frontend/js/equipment.js` + `backend/api/equipment.py`)
-- **Purpose**: Asset catalog and predictive equipment health monitoring.
-- **What you can do**: Inspect all 8 physical stations, cumulative runtime, health scores (`0–100`), vibration/current metrics, and maintenance logs.
-
-### 7. `AI Predictions` (`frontend/js/predictions.js` + `backend/api/predictions.py`)
-- **Purpose**: Direct interface and audit log for the 4 scikit-learn ML models.
-- **What you can do**: Run and inspect predictions for **Reaction Outcome**, **Sensor Anomaly Detection** (9 classes), **7-Day Predictive Maintenance Risk**, and **Headspace Gas Concentration (`ppm`)**.
-
-### 8. `Safety Alerts` (`frontend/js/alerts.js` + `backend/api/alerts.py`)
-- **Purpose**: Real-time hazard and threshold violation management.
-- **What you can do**: Filter active/acknowledged/resolved `INFO`, `WARNING`, and `CRITICAL` alerts, acknowledge incidents, and resolve them once conditions normalize.
-
-### 9. `Reports` (`frontend/js/reports.js` + `backend/api/reports.py`)
-- **Purpose**: Automated regulatory and laboratory documentation.
-- **What you can do**: Generate, preview, print, and export **PDF** and **CSV** reports summarizing experiment outcomes, sensor telemetry, and safety events.
+## 2. How Does It Work Behind the Scenes?
+- **Backend (`FastAPI` in Python)**: Handles all APIs, user login (JWT tokens), the 2-second simulation loop, the stoichiometry/kinetics engine, the SCADA PID controller, and the 4 ML models.
+- **Database (`MySQL` with automatic `SQLite` fallback)**: Stores users, equipment, experiments, sensor readings, predictions, safety alerts, maintenance logs, and reports across 10 tables. If MySQL isn't running, it automatically uses the local SQLite database so it never crashes.
+- **Frontend (`HTML + CSS + Vanilla JS + Chart.js + Three.js`)**: A fast single-page web app that talks to the backend APIs and updates charts and 3D models live.
 
 ---
 
-## 4. Quick 3-Minute Demo Script (For Presentations / Viva)
-1. **Sign In**: Top-right **Sign In** → `admin` / `Password@123`.
-2. **Show Wastage Optimization**: Open **Process Simulator** → click **Wastage Optimizer Demo** → highlight the `68.4%` chemical wastage alert and AI recommendation to match the limiting reagent.
-3. **Show Live Industrial Control**: Open **Live SCADA** → select `EQ-LAB-01` and `Strong Acid-Base Neutralization` → click **Start Live Reaction** → toggle to `MANUAL`, raise heating or close cooling to test the `> 85 °C` **SIS Interlock Trip**.
-4. **Show 3D Digital Twin**: Open **Digital Twin** → click `EQ-LAB-01` → show the spinning impeller, pH/thermal liquid color, rising gas bubbles, and red emergency beacon.
-5. **Show Alerts, AI & Reports**: Open **Safety Alerts** (acknowledge/resolve), **AI Predictions**, and **Reports** (preview/download PDF).
+## 3. What Each Page / Tab Does
+
+### 1. Dashboard
+- **What it is**: The main home screen of the lab.
+- **What you do here**: Get a quick overview of how many reactors are active, live sensor charts across the lab, and recent alerts.
+
+### 2. Digital Twin (3D View)
+- **What it is**: A 3D virtual room with all 8 lab stations (`EQ-LAB-01` to `EQ-LAB-08`).
+- **What you do here**:
+  - Rotate/zoom around the 3D lab and click any reactor to check its live temperature, pH, pressure, and gas.
+  - Watch live reactions: the agitator spins, the liquid changes color based on pH/temperature (orange = acidic, blue/cyan = neutral, purple = basic, glowing red = hot `>= 70 °C`), and gas bubbles rise inside the tank.
+  - Inject or clear faults (like thermal runaway or sensor drift) to test how the 3D warning beacons and alert system react.
+
+### 3. Experiments
+- **What it is**: Where you schedule and run standard batch experiments from 12 reaction categories.
+- **What you do here**:
+  - Sign in (`admin` / `Password@123`), click **+ New Experiment**, pick a reaction, and adjust temperature, concentration, catalyst, RPM, pH, and pressure.
+  - Click **Run AI Prediction** to see if the ML model thinks it will succeed and what yield % you'll get.
+  - Click **Run Safety Pre-Check** (required before starting), then click **Start Experiment & Simulation**.
+
+### 4. Process Simulator
+- **What it is**: The custom chemical mixer and wastage optimizer.
+- **What you do here**:
+  - Add any combination of 19 built-in chemicals (`HCl`, `NaOH`, `H2SO4`, `H2O2`, `C2H5OH`, `KMnO4`, etc.) or type your own custom formula in `mL`, `g`, or `mol`.
+  - Click presets like **Wastage Optimizer Demo** or **Hazard Demo**, then click **Run Industrial Simulation**.
+  - See the balanced equation, limiting reagent, theoretical vs. actual yield, **chemical wastage %**, heat released, pH, gas evolved, kinetic/temperature graphs, and AI recommendations on how to stop wasting chemicals.
+  - You can also click **Deploy & Run on Digital Twin Reactor** to send it straight to a live reactor.
+
+### 5. Live SCADA
+- **What it is**: An industrial control room where you watch a reaction live and control it yourself.
+- **What you do here**:
+  - Pick any reactor (`EQ-LAB-01` to `EQ-LAB-08`) and any of the 12 reactions with your own starting temperature, pH, and pressure, then click **Start Live Reaction**.
+  - Watch temperature, pH, pressure, gas, conversion %, and the live graph update every 2 seconds.
+  - Switch between **AUTO (PID)** (auto-controls temperature) and **MANUAL** (you control the **Cooling Valve**, **Heating Power**, **Feed Pump**, **Agitator RPM**, and **Vent Valve** sliders yourself).
+  - If you push temperature above `85 °C` or pressure above `2.2 bar`, the **Safety Interlock (SIS)** automatically trips to save the reactor.
+
+### 6. Equipment
+- **What it is**: Health monitor for all 8 lab machines.
+- **What you do here**: Check equipment health scores (0–100), total runtime hours, vibration/motor current, and maintenance history.
+
+### 7. AI Predictions
+- **What it is**: The Machine Learning hub.
+- **What you do here**: View and run predictions from all 4 ML models—experiment outcome, sensor anomaly detection, 7-day failure/maintenance risk, and gas concentration forecasting.
+
+### 8. Safety Alerts
+- **What it is**: The lab's alarm log.
+- **What you do here**: See active `INFO`, `WARNING`, and `CRITICAL` alerts when sensors go out of range, acknowledge them as an operator, and mark them resolved.
+
+### 9. Reports
+- **What it is**: Automatic documentation and export center.
+- **What you do here**: Generate lab reports, preview them on screen, print them, or download them as **PDF** or **CSV** files.
+
+---
+
+## 4. How to Demo This in 2 Minutes (For Viva / Presentation)
+1. **Login**: Click **Sign In** (`admin` / `Password@123`).
+2. **Process Simulator**: Open **Process Simulator** → click **Wastage Optimizer Demo** → show how it calculates limiting reagent, yield, and `68.4%` chemical wastage with AI recommendations.
+3. **Live SCADA**: Open **Live SCADA** → select `EQ-LAB-01` → click **Start Live Reaction** → turn up Heating / turn down Cooling to trigger the `> 85 °C` **Safety Interlock**.
+4. **3D Digital Twin**: Open **Digital Twin** → click `EQ-LAB-01` → show the spinning stirrer, pH/heat liquid color, rising gas bubbles, and flashing red fault beacon.
+5. **Alerts & Reports**: Open **Safety Alerts** and **Reports** → show how alerts are tracked and exported as a PDF report.
