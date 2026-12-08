@@ -517,15 +517,23 @@ const Twin3D = (() => {
       metalness: 0.2
     });
 
-    // Vessel Body
-    const vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.9, 32), vesselMat);
+    // Vessel Body (Transparent Borosilicate Sight-Glass so liquid, impeller & bubbles are visible)
+    const glassVesselMat = new THREE.MeshStandardMaterial({
+      color: 0xe0f2fe,
+      transparent: true,
+      opacity: 0.24,
+      roughness: 0.1,
+      metalness: 0.05,
+      depthWrite: false
+    });
+    const vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.9, 32), glassVesselMat);
     vessel.position.y = 0.65;
-    vessel.castShadow = true;
     group.add(vessel);
 
     // Outer Jacket Sleeve
     const jacket = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.75, 32), jacketMat);
     jacket.position.y = 0.6;
+    jacket.renderOrder = 2;
     group.add(jacket);
 
     // Bottom Hemispherical Base
