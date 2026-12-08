@@ -24,15 +24,17 @@ The system is structured as a decoupled, multi-layered digital twin architecture
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       MODERN WEB FRONTEND (SPA)                             │
-│   Dashboard · Digital Twin · Experiments · Equipment · AI Models · Reports  │
-│   (HTML5, Responsive CSS3 Grid/Flexbox, Vanilla JS, Chart.js Telemetry)     │
+│   Dashboard · Digital Twin (3D) · Experiments · Process Simulator · SCADA   │
+│   Equipment · AI Predictions · Safety Alerts · Reports                      │
+│   (HTML5, CSS3, Vanilla JS, Chart.js Telemetry, Three.js 3D Lab)            │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │ REST / JSON (JWT Bearer Token)
 ┌──────────────────────────────────────▼──────────────────────────────────────┐
 │                         FASTAPI BACKEND ENGINE                              │
 │  ├─ API Layer: /auth, /laboratory, /experiments, /equipment,                │
-│  │             /predictions, /alerts, /reports                              │
-│  ├─ Digital Twin Engine: State Matrix, Live Tick Loop, Fault Injection      │
+│  │             /predictions, /alerts, /reports, /simulator                  │
+│  ├─ Digital Twin & SCADA: State Matrix, 2s Tick Loop, PID & SIS Interlocks  │
+│  ├─ Chem Engine: Stoichiometry, Kinetics, Limiting Reagent & Wastage Opt.   │
 │  ├─ Simulator Service: Multi-station Physics & Sensor Drift Engine          │
 │  ├─ Safety Engine: Real-time Multi-parameter Rule & Violation Evaluator     │
 │  └─ AI Inference Engine: Thread-safe Model Orchestrator & Feature Auditing  │
@@ -159,10 +161,13 @@ python scripts/load_data.py
 ```
 
 ### 6. Launch the Application Server
-Start the Uvicorn ASGI server:
+Start the Uvicorn ASGI server (use `--port 8080` if port `8000` is reserved on Windows):
 ```powershell
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8080 --reload
 ```
+
+> [!TIP]
+> For a complete page-by-page walkthrough, feature breakdown, and demo script, see **[docs/PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md)**.
 
 ---
 
@@ -213,6 +218,7 @@ AI-SMART-CHEM-LAB/
 ├── data/                     # Authoritative Simulation Data
 │   └── processed/            # smart_chem_lab_dataset.csv (5,000 rows, 44 cols)
 ├── docs/                     # Comprehensive Technical Documentation
+│   ├── PROJECT_GUIDE.md      # Complete Functional & Page-by-Page User Guide
 │   ├── architecture.md       # Deep-Dive System Architecture & Data Flows
 │   └── database.md           # MySQL Schema, Relations, & ERD Specifications
 ├── frontend/                 # Single-Page Web Application
