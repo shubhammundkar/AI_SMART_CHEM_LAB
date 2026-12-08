@@ -9,6 +9,7 @@ const pageTitles = {
   "digital-twin": "Digital Twin",
   experiments: "Experiments",
   simulator: "Process Simulator",
+  scada: "Live SCADA",
   equipment: "Equipment",
   predictions: "AI Predictions",
   alerts: "Safety Alerts",
@@ -329,6 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.AlertsModule) window.AlertsModule.init();
   if (window.ReportsModule) window.ReportsModule.init();
   if (window.SimulatorModule) window.SimulatorModule.init();
+  if (window.ScadaModule) window.ScadaModule.init();
 
   // Show initial page
   showPage("dashboard");

@@ -159,6 +159,8 @@ class DigitalTwinService:
         4. Updates Equipment health and runtime statistics
         """
         self.tick_counter += 1
+        from backend.services.scada_engine import scada_engine
+        scada_engine.tick_all()
         equipment_list = db.query(Equipment).all()
         if not equipment_list:
             return {"status": "no_equipment_initialized"}

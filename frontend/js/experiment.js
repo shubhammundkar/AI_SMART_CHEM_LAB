@@ -198,7 +198,10 @@ const ExperimentModule = (() => {
 
     // Reset safety pre-check state when parameters change
     const startBtn = document.getElementById("wizard-start-btn");
-    if (startBtn) startBtn.disabled = true;
+    if (startBtn) {
+      startBtn.disabled = true;
+      startBtn.title = "Click 'Run Safety Pre-Check' first to enable";
+    }
     const safetyResultBox = document.getElementById("wizard-safety-check-box");
     if (safetyResultBox) safetyResultBox.style.display = "none";
   }
@@ -629,7 +632,10 @@ const ExperimentModule = (() => {
 
     if (aiResultBox) aiResultBox.style.display = "none";
     if (safetyResultBox) safetyResultBox.style.display = "none";
-    if (startBtn) startBtn.disabled = true;
+    if (startBtn) {
+      startBtn.disabled = true;
+      startBtn.title = "Click 'Run Safety Pre-Check' first to enable";
+    }
   }
 
   function closeNewExperimentModal() {
@@ -749,7 +755,10 @@ const ExperimentModule = (() => {
           <span>${res.message}</span>
           ${violationsHtml}
         `;
-        if (startBtn) startBtn.disabled = false;
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.title = "Create and start experiment simulation";
+        }
         if (window.showToast) {
           window.showToast(res.has_warning ? "Safety advisory: review parameters." : "Safety check passed.", res.has_warning ? "warning" : "success");
         }
@@ -766,7 +775,10 @@ const ExperimentModule = (() => {
           <span style="color: #7f1d1d;">${res.message}</span>
           ${violationsHtml}
         `;
-        if (startBtn) startBtn.disabled = true;
+        if (startBtn) {
+      startBtn.disabled = true;
+      startBtn.title = "Click 'Run Safety Pre-Check' first to enable";
+    }
         if (window.showToast) window.showToast("Parameters exceed safe laboratory thresholds.", "error");
       }
     } catch (e) {

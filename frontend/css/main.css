@@ -2872,3 +2872,13 @@ button {
   display: none;
 }
 
+
+
+/* Disabled button visual feedback */
+button:disabled,
+.primary-button:disabled,
+.outline-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(35%);
+}

@@ -100,3 +100,67 @@ def emergency_quench_reactor(
     eq.status = "Idle"
     db.commit()
     return {"message": f"Emergency quench executed on {equipment_id}", "equipment_id": equipment_id, "status": "Idle"}
+
+
+
+class ScadaStartRequest(BaseModel):
+    reaction_key: str
+    initial_temp_C: Optional[float] = None
+    initial_ph: Optional[float] = None
+    initial_pressure_bar: float = 1.01
+    mode: str = "AUTO"
+
+
+class ScadaControlsRequest(BaseModel):
+    mode: Optional[str] = None
+    target_temp_C: Optional[float] = None
+    cooling_valve_pct: Optional[float] = None
+    heating_power_pct: Optional[float] = None
+    feed_pump_pct: Optional[float] = None
+    agitator_rpm: Optional[float] = None
+    vent_valve_open: Optional[bool] = None
+    reset_interlock: Optional[bool] = False
+
+
+@router.get("/scada/state")
+def get_scada_state():
+    """Return live SCADA process state and history for all 8 reactor stations."""
+    from backend.services.scada_engine import scada_engine
+    return scada_engine.get_all_states()
+
+
+@router.post("/scada/{equipment_id}/start")
+def start_scada_reaction(equipment_id: str, req: ScadaStartRequest):
+    """Start a live interactive SCADA reaction on the specified reactor station."""
+    from backend.services.scada_engine import scada_engine
+    try:
+        return scada_engine.start_reaction(
+            equipment_id=equipment_id,
+            reaction_key=req.reaction_key,
+            initial_temp_C=req.initial_temp_C,
+            initial_ph=req.initial_ph,
+            initial_pressure_bar=req.initial_pressure_bar,
+            mode=req.mode,
+        )
+    except ValueError as ve:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(ve))
+
+
+@router.post("/scada/{equipment_id}/controls")
+def update_scada_controls(equipment_id: str, req: ScadaControlsRequest):
+    """Update live SCADA actuators (mode, setpoint, valves, pump, agitator, vent)."""
+    from backend.services.scada_engine import scada_engine
+    try:
+        return scada_engine.update_controls(equipment_id, req.model_dump(exclude_unset=True))
+    except ValueError as ve:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(ve))
+
+
+@router.post("/scada/{equipment_id}/stop")
+def stop_scada_reaction(equipment_id: str):
+    """Stop / quench the live SCADA reaction on the specified reactor station."""
+    from backend.services.scada_engine import scada_engine
+    try:
+        return scada_engine.stop_reaction(equipment_id)
+    except ValueError as ve:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(ve))
