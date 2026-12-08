@@ -234,7 +234,7 @@ class ReactionRecord(Base):
 class SensorReading(Base):
     __tablename__ = "sensor_readings"
 
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    id = Column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True, autoincrement=True)
     equipment_id = Column(String(50), ForeignKey("equipment.equipment_id", ondelete="CASCADE"), nullable=False, index=True)
     experiment_id = Column(String(100), nullable=True)
     timestamp = Column(DateTime, nullable=False, default=datetime.utcnow, index=True)

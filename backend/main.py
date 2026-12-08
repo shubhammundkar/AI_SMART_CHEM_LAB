@@ -27,6 +27,7 @@ from backend.api.equipment import router as equipment_router
 from backend.api.predictions import router as predictions_router
 from backend.api.alerts import router as alerts_router
 from backend.api.reports import router as reports_router
+from backend.api.simulator_api import router as simulator_router
 
 logger = logging.getLogger("smartchem.main")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
@@ -110,6 +111,7 @@ app.include_router(equipment_router, prefix="/api")
 app.include_router(predictions_router, prefix="/api")
 app.include_router(alerts_router, prefix="/api")
 app.include_router(reports_router, prefix="/api")
+app.include_router(simulator_router, prefix="/api")
 
 
 # Serve Frontend Web App

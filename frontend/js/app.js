@@ -8,6 +8,7 @@ const pageTitles = {
   dashboard: "Dashboard",
   "digital-twin": "Digital Twin",
   experiments: "Experiments",
+  simulator: "Process Simulator",
   equipment: "Equipment",
   predictions: "AI Predictions",
   alerts: "Safety Alerts",
@@ -327,6 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (window.PredictionsModule) window.PredictionsModule.init();
   if (window.AlertsModule) window.AlertsModule.init();
   if (window.ReportsModule) window.ReportsModule.init();
+  if (window.SimulatorModule) window.SimulatorModule.init();
 
   // Show initial page
   showPage("dashboard");

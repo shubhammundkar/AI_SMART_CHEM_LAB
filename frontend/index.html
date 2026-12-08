@@ -53,6 +53,11 @@
             <span>Experiments</span>
           </button>
 
+          <button class="nav-item" data-page="simulator">
+            <i data-lucide="atom" style="width: 19px; height: 19px;"></i>
+            <span>Process Simulator</span>
+          </button>
+
           <button class="nav-item" data-page="equipment">
             <i data-lucide="monitor-cog" style="width: 19px; height: 19px;"></i>
             <span>Equipment</span>
@@ -1404,6 +1409,163 @@
             </div>
           </div>
 
+          <!-- ==============================================
+               VIEW 8: INDUSTRIAL PROCESS SIMULATOR
+          =============================================== -->
+          <div id="view-simulator" class="page-view">
+            <div class="page-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+              <div>
+                <h2 style="margin:0;">Industrial Chemical Process Simulator</h2>
+                <span style="color:var(--text-muted); font-size:13px;">Charge custom reagents, optimize chemical wastage, simulate kinetics &amp; heat release, and deploy to reactors</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="outline-button" onclick="window.SimulatorModule.applyPreset('neutralization')">HCl + NaOH</button>
+                <button type="button" class="outline-button" onclick="window.SimulatorModule.applyPreset('wastage_demo')">Wastage Optimizer Demo</button>
+                <button type="button" class="outline-button" onclick="window.SimulatorModule.applyPreset('esterification')">Esterification</button>
+                <button type="button" class="outline-button" onclick="window.SimulatorModule.applyPreset('peroxide')">H2O2 + MnO2</button>
+                <button type="button" class="outline-button" style="border-color:#ef4444; color:#b91c1c;" onclick="window.SimulatorModule.applyPreset('hazard_demo')">Hazard Demo</button>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.45fr); gap:18px; align-items:start;">
+              <!-- Left: Chemical Charge & Reactor Setup -->
+              <section class="panel" style="padding:18px;">
+                <h3 style="margin-top:0; font-size:15px;">1. Charge Chemicals</h3>
+                <div style="display:grid; grid-template-columns: 1fr; gap:10px; margin-bottom:12px;">
+                  <div>
+                    <label style="font-size:12px; font-weight:600; display:block; margin-bottom:4px;">Reagent</label>
+                    <select id="sim-chem-select" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);"></select>
+                  </div>
+                  <div id="sim-custom-chem-row" style="display:none; grid-template-columns:1fr 1fr 80px; gap:8px;">
+                    <input id="sim-custom-formula" type="text" placeholder="Formula (e.g. HNO3)" style="padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                    <input id="sim-custom-name" type="text" placeholder="Chemical Name" style="padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                    <input id="sim-custom-mw" type="number" step="0.1" value="63.0" placeholder="g/mol" style="padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                  </div>
+                  <div style="display:grid; grid-template-columns:1fr 90px 1fr auto; gap:8px; align-items:end;">
+                    <div>
+                      <label style="font-size:11px; color:var(--text-muted); display:block;">Amount</label>
+                      <input id="sim-chem-amount" type="number" step="any" value="250" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                    </div>
+                    <div>
+                      <label style="font-size:11px; color:var(--text-muted); display:block;">Unit</label>
+                      <select id="sim-chem-unit" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);">
+                        <option value="mL">mL</option>
+                        <option value="g">g</option>
+                        <option value="mol">mol</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style="font-size:11px; color:var(--text-muted); display:block;">Conc (M)</label>
+                      <input id="sim-chem-conc" type="number" step="0.1" value="1.0" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                    </div>
+                    <button id="sim-add-reagent-btn" type="button" class="primary-button" style="padding:8px 12px;">+ Add</button>
+                  </div>
+                </div>
+
+                <div id="sim-reagent-list" style="margin-bottom:16px;"></div>
+
+                <h3 style="font-size:15px; margin-bottom:10px;">2. Reactor Operating Conditions</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+                  <div>
+                    <label style="font-size:11px; color:var(--text-muted);">Reactor Station</label>
+                    <select id="sim-equipment" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);">
+                      <option value="EQ-LAB-01">EQ-LAB-01 (Jacketed Reactor)</option>
+                      <option value="EQ-LAB-02">EQ-LAB-02 (Microreactor)</option>
+                      <option value="EQ-LAB-03">EQ-LAB-03 (Flow Unit)</option>
+                      <option value="EQ-LAB-04">EQ-LAB-04 (Glass-Lined CSTR)</option>
+                      <option value="EQ-LAB-05">EQ-LAB-05 (Photochemical)</option>
+                      <option value="EQ-LAB-06">EQ-LAB-06 (CSTR Zeta)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label style="font-size:11px; color:var(--text-muted);">Temperature (°C)</label>
+                    <input id="sim-temp" type="number" step="0.5" value="27.5" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                  </div>
+                  <div>
+                    <label style="font-size:11px; color:var(--text-muted);">Pressure (bar)</label>
+                    <input id="sim-pressure" type="number" step="0.05" value="1.01" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                  </div>
+                  <div>
+                    <label style="font-size:11px; color:var(--text-muted);">Agitator (RPM)</label>
+                    <input id="sim-rpm" type="number" step="25" value="350" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                  </div>
+                  <div>
+                    <label style="font-size:11px; color:var(--text-muted);">Catalyst (%)</label>
+                    <input id="sim-catalyst" type="number" step="0.5" value="0" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                  </div>
+                  <div>
+                    <label style="font-size:11px; color:var(--text-muted);">Duration (s)</label>
+                    <input id="sim-duration" type="number" step="30" value="180" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                  </div>
+                  <div style="grid-column: span 2;">
+                    <label style="font-size:11px; color:var(--text-muted);">Cooling Jacket Flow (%)</label>
+                    <input id="sim-cooling" type="number" min="0" max="100" step="5" value="40" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border);" />
+                  </div>
+                </div>
+
+                <button id="sim-run-btn" type="button" class="primary-button" style="width:100%; justify-content:center; padding:10px;">
+                  Run Industrial Simulation
+                </button>
+              </section>
+
+              <!-- Right: Results, Wastage Optimization & Kinetics -->
+              <section class="panel" style="padding:18px;">
+                <div id="sim-results-empty" style="text-align:center; padding:48px 16px; color:var(--text-muted);">
+                  Charge reagents on the left and click <strong>Run Industrial Simulation</strong> to view stoichiometry, wastage optimization, and kinetic curves.
+                </div>
+                <div id="sim-results-panel" style="display:none;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">
+                    <div>
+                      <h3 id="sim-res-title" style="margin:0; font-size:16px;">Reaction</h3>
+                      <code id="sim-res-equation" style="font-size:12px; color:var(--text-muted);"></code>
+                    </div>
+                    <span id="sim-res-safety-badge" class="status-pill" style="font-weight:700;">SAFE</span>
+                  </div>
+
+                  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:14px;">
+                    <div class="kpi-card" style="padding:10px;"><span style="font-size:11px; color:var(--text-muted);">Limiting Reagent</span><strong id="sim-kpi-limiting" style="display:block; font-size:15px;">-</strong></div>
+                    <div class="kpi-card" style="padding:10px;"><span style="font-size:11px; color:var(--text-muted);">Actual Yield</span><strong id="sim-kpi-yield" style="display:block; font-size:15px;">-</strong></div>
+                    <div class="kpi-card" style="padding:10px;"><span style="font-size:11px; color:var(--text-muted);">Chemical Wastage</span><strong id="sim-kpi-wastage" style="display:block; font-size:15px;">-</strong></div>
+                    <div class="kpi-card" style="padding:10px;"><span style="font-size:11px; color:var(--text-muted);">Heat &amp; Peak Temp</span><strong id="sim-kpi-heat" style="display:block; font-size:13px;">-</strong></div>
+                    <div class="kpi-card" style="padding:10px;"><span style="font-size:11px; color:var(--text-muted);">Equilibrium pH</span><strong id="sim-kpi-ph" style="display:block; font-size:15px;">-</strong></div>
+                    <div class="kpi-card" style="padding:10px;"><span style="font-size:11px; color:var(--text-muted);">Gas Evolved</span><strong id="sim-kpi-gas" style="display:block; font-size:13px;">-</strong></div>
+                  </div>
+
+                  <div id="sim-ai-forecast" style="display:none; padding:8px 12px; border-radius:8px; background:rgba(14,165,233,0.1); border:1px solid rgba(14,165,233,0.3); font-size:12px; margin-bottom:12px;"></div>
+
+                  <div style="margin-bottom:14px;">
+                    <strong style="font-size:12px;">AI &amp; Wastage Optimization Insights:</strong>
+                    <ul id="sim-recommendations" style="margin:6px 0 0 0; padding-left:18px; font-size:12px;"></ul>
+                  </div>
+
+                  <div style="height:210px; margin-bottom:14px;">
+                    <canvas id="sim-kinetics-chart"></canvas>
+                  </div>
+
+                  <div style="overflow-x:auto; margin-bottom:14px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                      <thead>
+                        <tr style="text-align:left; border-bottom:1px solid var(--border);">
+                          <th style="padding:6px;">Reagent</th>
+                          <th style="padding:6px;">Charged</th>
+                          <th style="padding:6px;">Consumed</th>
+                          <th style="padding:6px;">Remaining</th>
+                          <th style="padding:6px;">Role</th>
+                        </tr>
+                      </thead>
+                      <tbody id="sim-mass-balance-body"></tbody>
+                    </table>
+                  </div>
+
+                  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button id="sim-deploy-btn" type="button" class="primary-button">Deploy &amp; Run on Digital Twin Reactor</button>
+                    <button id="sim-quench-btn" type="button" class="outline-button" style="border-color:#ef4444; color:#b91c1c;">Emergency Quench Reactor</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
         </section>
       </main>
     </div>
@@ -1692,6 +1854,7 @@
     <script src="js/predictions.js"></script>
     <script src="js/alerts.js"></script>
     <script src="js/reports.js"></script>
+    <script src="js/simulator.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>
