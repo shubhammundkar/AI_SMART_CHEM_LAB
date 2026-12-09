@@ -1038,9 +1038,9 @@
                   </p>
                 </div>
 
-                <div class="heading-status">
+                <div class="heading-status" id="pred-models-status-badge">
                   <i data-lucide="brain-circuit" style="width: 17px; height: 17px;"></i>
-                  Models active
+                  <span>Checking models...</span>
                 </div>
               </div>
 
@@ -1052,27 +1052,27 @@
 
                   <div>
                     <span>Overall AI Confidence</span>
-                    <strong>96.4%</strong>
-                    <small>Across active prediction models</small>
+                    <strong id="pred-overall-confidence">--</strong>
+                    <small>Average across logged inferences</small>
                   </div>
                 </div>
 
                 <div class="ai-metric">
-                  <span>Predictions Today</span>
-                  <strong>184</strong>
-                  <small>+14% from yesterday</small>
+                  <span>Predictions Logged</span>
+                  <strong id="pred-total-count">--</strong>
+                  <small>From live backend database</small>
                 </div>
 
                 <div class="ai-metric">
-                  <span>Safety Risks Detected</span>
-                  <strong>03</strong>
-                  <small>All currently controlled</small>
+                  <span>Active Safety Risks</span>
+                  <strong id="pred-active-risks">--</strong>
+                  <small id="pred-active-risks-sub">Checking alerts...</small>
                 </div>
 
                 <div class="ai-metric">
-                  <span>Model Accuracy</span>
-                  <strong>95.7%</strong>
-                  <small>Last validation cycle</small>
+                  <span>Avg Model Score</span>
+                  <strong id="pred-avg-accuracy">--</strong>
+                  <small>Test-set evaluation metrics</small>
                 </div>
               </div>
 
@@ -1082,23 +1082,20 @@
                     <div class="model-icon green">
                       <i data-lucide="shield-check" style="width: 20px; height: 20px;"></i>
                     </div>
-                    <span class="model-active">Active</span>
+                    <span class="model-active" id="pred-card-gas-badge">Active</span>
                   </div>
                   <h3>Gas Risk Prediction</h3>
                   <p>Predicts hazardous gas concentration</p>
                   <div class="model-confidence">
-                    <span>Confidence</span>
-                    <strong>97.1%</strong>
+                    <span>Test R² Score</span>
+                    <strong id="pred-card-gas-score">--</strong>
                   </div>
                   <div class="model-progress">
-                    <div style="width: 97.1%;"></div>
+                    <div id="pred-card-gas-bar" style="width: 0%;"></div>
                   </div>
                   <div class="model-result">
-                    <span>Current prediction</span>
-                    <strong>
-                      <i data-lucide="check-circle-2" style="width: 15px; height: 15px;"></i>
-                      Safe
-                    </strong>
+                    <span>Current status</span>
+                    <strong id="pred-card-gas-result">--</strong>
                   </div>
                 </div>
 
@@ -1107,23 +1104,20 @@
                     <div class="model-icon blue">
                       <i data-lucide="activity" style="width: 20px; height: 20px;"></i>
                     </div>
-                    <span class="model-active">Active</span>
+                    <span class="model-active" id="pred-card-anom-badge">Active</span>
                   </div>
                   <h3>Anomaly Detection</h3>
                   <p>Detects unusual sensor behavior</p>
                   <div class="model-confidence">
-                    <span>Confidence</span>
-                    <strong>94.6%</strong>
+                    <span>Test Accuracy</span>
+                    <strong id="pred-card-anom-score">--</strong>
                   </div>
                   <div class="model-progress">
-                    <div style="width: 94.6%;"></div>
+                    <div id="pred-card-anom-bar" style="width: 0%;"></div>
                   </div>
                   <div class="model-result">
-                    <span>Current prediction</span>
-                    <strong>
-                      <i data-lucide="check-circle-2" style="width: 15px; height: 15px;"></i>
-                      Normal
-                    </strong>
+                    <span>Latest detection</span>
+                    <strong id="pred-card-anom-result">--</strong>
                   </div>
                 </div>
 
@@ -1132,23 +1126,20 @@
                     <div class="model-icon orange">
                       <i data-lucide="wrench" style="width: 20px; height: 20px;"></i>
                     </div>
-                    <span class="model-active">Active</span>
+                    <span class="model-active" id="pred-card-maint-badge">Active</span>
                   </div>
                   <h3>Equipment Maintenance</h3>
-                  <p>Predicts equipment failure risk</p>
+                  <p>Predicts 7-day equipment failure risk</p>
                   <div class="model-confidence">
-                    <span>Confidence</span>
-                    <strong>91.8%</strong>
+                    <span>Test ROC-AUC</span>
+                    <strong id="pred-card-maint-score">--</strong>
                   </div>
                   <div class="model-progress">
-                    <div style="width: 91.8%;"></div>
+                    <div id="pred-card-maint-bar" style="width: 0%;"></div>
                   </div>
                   <div class="model-result">
-                    <span>Current prediction</span>
-                    <strong>
-                      <i data-lucide="check-circle-2" style="width: 15px; height: 15px;"></i>
-                      Low Risk
-                    </strong>
+                    <span>Latest risk</span>
+                    <strong id="pred-card-maint-result">--</strong>
                   </div>
                 </div>
 
@@ -1157,23 +1148,20 @@
                     <div class="model-icon purple">
                       <i data-lucide="beaker" style="width: 20px; height: 20px;"></i>
                     </div>
-                    <span class="model-active">Active</span>
+                    <span class="model-active" id="pred-card-exp-badge">Active</span>
                   </div>
                   <h3>Experiment Outcome</h3>
                   <p>Predicts experimental result</p>
                   <div class="model-confidence">
-                    <span>Confidence</span>
-                    <strong>94.8%</strong>
+                    <span>Test Accuracy</span>
+                    <strong id="pred-card-exp-score">--</strong>
                   </div>
                   <div class="model-progress">
-                    <div style="width: 94.8%;"></div>
+                    <div id="pred-card-exp-bar" style="width: 0%;"></div>
                   </div>
                   <div class="model-result">
-                    <span>Current prediction</span>
-                    <strong>
-                      <i data-lucide="check-circle-2" style="width: 15px; height: 15px;"></i>
-                      Successful
-                    </strong>
+                    <span>Latest outcome</span>
+                    <strong id="pred-card-exp-result">--</strong>
                   </div>
                 </div>
               </div>
@@ -1182,8 +1170,8 @@
                 <section class="panel">
                   <div class="panel-header">
                     <div>
-                      <h3>Prediction Accuracy</h3>
-                      <p>AI model performance over the last 7 days</p>
+                      <h3>Evaluated Model Performance</h3>
+                      <p>Untouched test-set metrics from model_metadata.json</p>
                     </div>
 
                     <i data-lucide="gauge" class="panel-icon" style="width: 20px; height: 20px;"></i>
@@ -1198,49 +1186,12 @@
                   <div class="panel-header">
                     <div>
                       <h3>Latest Predictions</h3>
-                      <p>Recent AI engine results</p>
+                      <p>Live AI inference audit log from database</p>
                     </div>
                   </div>
 
-                  <div class="prediction-list">
-                    <div class="prediction-list-item">
-                      <div class="prediction-list-icon green">
-                        <i data-lucide="beaker" style="width: 18px; height: 18px;"></i>
-                      </div>
-
-                      <div>
-                        <strong>Acid-Base Neutralization</strong>
-                        <span>Successful · 94.8%</span>
-                      </div>
-
-                      <i data-lucide="check-circle-2" class="success-icon" style="width: 17px; height: 17px;"></i>
-                    </div>
-
-                    <div class="prediction-list-item">
-                      <div class="prediction-list-icon orange">
-                        <i data-lucide="wrench" style="width: 18px; height: 18px;"></i>
-                      </div>
-
-                      <div>
-                        <strong>Fume Hood</strong>
-                        <span>Maintenance risk · 78.2%</span>
-                      </div>
-
-                      <i data-lucide="alert-triangle" class="warning-icon" style="width: 17px; height: 17px;"></i>
-                    </div>
-
-                    <div class="prediction-list-item">
-                      <div class="prediction-list-icon blue">
-                        <i data-lucide="activity" style="width: 18px; height: 18px;"></i>
-                      </div>
-
-                      <div>
-                        <strong>Environmental Sensors</strong>
-                        <span>Normal · 97.1%</span>
-                      </div>
-
-                      <i data-lucide="check-circle-2" class="success-icon" style="width: 17px; height: 17px;"></i>
-                    </div>
+                  <div class="prediction-list" id="predictions-latest-list">
+                    <div style="padding:16px; text-align:center; color:var(--text-muted); font-size:12px;">Loading live predictions...</div>
                   </div>
                 </section>
               </div>

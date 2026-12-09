@@ -198,20 +198,30 @@ const DashboardModule = (() => {
       const predFetcher = (window.SmartChemAPI.prediction?.getHistory || window.SmartChemAPI.predictions?.list || window.SmartChemAPI.prediction?.list);
       const alertFetcher = (window.SmartChemAPI.alerts?.getAll || window.SmartChemAPI.alerts?.list);
 
-      const [exps, equips, preds, activeAlerts] = await Promise.all([
+      const [exps, equips, preds, activeAlerts, scadaState] = await Promise.all([
         expFetcher ? expFetcher.call(window.SmartChemAPI.experiment || window.SmartChemAPI.experiments).catch(() => []) : [],
         equipFetcher ? equipFetcher.call(window.SmartChemAPI.equipment).catch(() => []) : [],
         predFetcher ? predFetcher.call(window.SmartChemAPI.prediction || window.SmartChemAPI.predictions, { limit: 100 }).catch(() => []) : [],
-        alertFetcher ? alertFetcher.call(window.SmartChemAPI.alerts, { status: "Active" }).catch(() => []) : []
+        alertFetcher ? alertFetcher.call(window.SmartChemAPI.alerts, { status: "Active" }).catch(() => []) : [],
+        fetch("/api/simulator/scada/state").then((r) => (r.ok ? r.json() : null)).catch(() => null)
       ]);
 
-      // Active / Running experiments
-      const runningExps = exps.filter((e) => e.status === "RUNNING");
-      const completedExps = exps.filter((e) => e.status === "COMPLETED");
+      // Active / Running experiments + Live SCADA reactions (case-insensitive)
+      const runningExps = exps.filter((e) => String(e.status || "").toLowerCase() === "running");
+      const completedExps = exps.filter((e) => String(e.status || "").toLowerCase() === "completed");
+      const activeScada = scadaState && scadaState.stations
+        ? Object.values(scadaState.stations).filter((s) => s.active).length
+        : 0;
+      const totalLive = runningExps.length + activeScada;
+
       const elActiveExp = document.getElementById("dash-stat-active-exp");
       const elActiveExpSub = document.getElementById("dash-stat-active-exp-sub");
-      if (elActiveExp) elActiveExp.textContent = String(runningExps.length).padStart(2, "0");
-      if (elActiveExpSub) elActiveExpSub.textContent = `${runningExps.length} running now`;
+      if (elActiveExp) elActiveExp.textContent = String(totalLive).padStart(2, "0");
+      if (elActiveExpSub) {
+        elActiveExpSub.textContent = activeScada > 0
+          ? `${runningExps.length} exp · ${activeScada} SCADA live`
+          : `${runningExps.length} running now`;
+      }
 
       const elCompExp = document.getElementById("dash-stat-completed-exp");
       if (elCompExp) elCompExp.textContent = String(completedExps.length);
