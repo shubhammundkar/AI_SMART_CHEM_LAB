@@ -50,7 +50,8 @@ def test_simulator_hazard_detection():
 
 
 def test_scada_lifecycle_pid_and_sis_interlock():
-    start_res = client.post("/api/simulator/scada/EQ-LAB-01/start", json={
+    client.post("/api/simulator/scada/EQ-LAB-07/stop")
+    start_res = client.post("/api/simulator/scada/EQ-LAB-07/start", json={
         "reaction_key": "hcl_naoh",
         "initial_temp_C": 28.0,
         "initial_ph": 3.0,
@@ -59,15 +60,15 @@ def test_scada_lifecycle_pid_and_sis_interlock():
     assert start_res.json()["active"] is True
 
     # Trigger SIS high-temp interlock (> 85 C)
-    scada_engine.stations["EQ-LAB-01"].live_temp_C = 88.0
+    scada_engine.stations["EQ-LAB-07"].live_temp_C = 88.0
     scada_engine.tick_all()
-    state = client.get("/api/simulator/scada/state").json()["stations"]["EQ-LAB-01"]
+    state = client.get("/api/simulator/scada/state").json()["stations"]["EQ-LAB-07"]
     assert state["interlock_tripped"] is True
     assert state["feed_pump_pct"] == 0.0
     assert state["cooling_valve_pct"] == 100.0
 
     # Stop & clean up
-    stop_res = client.post("/api/simulator/scada/EQ-LAB-01/stop")
+    stop_res = client.post("/api/simulator/scada/EQ-LAB-07/stop")
     assert stop_res.status_code == 200
     assert stop_res.json()["active"] is False
 
