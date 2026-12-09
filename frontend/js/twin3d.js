@@ -452,6 +452,23 @@ const Twin3D = (() => {
         break;
     }
 
+    // Ensure every station (EQ-LAB-01..08) has a liquid core for pH/thermal color & bubbles
+    if (!group.userData.liquid) {
+      const fallbackLiquidMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.65,
+        roughness: 0.1
+      });
+      const fallbackLiquid = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.36, 0.36, 0.62, 24),
+        fallbackLiquidMat
+      );
+      fallbackLiquid.position.y = 0.62;
+      group.add(fallbackLiquid);
+      group.userData.liquid = fallbackLiquid;
+    }
+
     return group;
   }
 
@@ -628,7 +645,10 @@ const Twin3D = (() => {
   // 4. Glass-Lined Stirred Tank (Distinctive royal blue enamel glass lining)
   function buildGlassLinedTankGeometry(group) {
     const blueEnamelMat = new THREE.MeshStandardMaterial({
-      color: 0x1e3a8a, // Deep Royal Blue Enamel
+      color: 0x1e3a8a, // Deep Royal Blue Enamel Sight-Glass
+      transparent: true,
+      opacity: 0.36,
+      depthWrite: false,
       roughness: 0.08,
       metalness: 0.25
     });
@@ -714,10 +734,17 @@ const Twin3D = (() => {
   function buildCSTRGeometry(group) {
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, metalness: 0.85, roughness: 0.15 });
 
-    // Tank Body
-    const vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.95, 32), steelMat);
+    // Tank Body (Semi-transparent sight-glass so inner reaction is visible)
+    const cstrGlassMat = new THREE.MeshStandardMaterial({
+      color: 0xd1d5db,
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false,
+      metalness: 0.4,
+      roughness: 0.15
+    });
+    const vessel = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.95, 32), cstrGlassMat);
     vessel.position.y = 0.65;
-    vessel.castShadow = true;
     group.add(vessel);
 
     // Continuous Overhead Feed Inlet Pipe
@@ -798,10 +825,17 @@ const Twin3D = (() => {
     const vesselMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.25 });
     const coilMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.6, roughness: 0.3 });
 
-    // Upper Cylindrical Body
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.4, 32), vesselMat);
+    // Upper Cylindrical Body (Semi-transparent sight-glass)
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false,
+      metalness: 0.4,
+      roughness: 0.2
+    });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.4, 32), bodyMat);
     body.position.y = 1.6;
-    body.castShadow = true;
     group.add(body);
 
     // Lower Inverted Conical Bottom
