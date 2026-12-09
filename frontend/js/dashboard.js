@@ -8,6 +8,8 @@ const DashboardModule = (() => {
   let chartInstance = null;
   let pollInterval = null;
   let sensorData = [];
+  let cachedRunningExps = [];
+  let cachedActiveScada = [];
 
   function initChart() {
     const canvas = document.getElementById("dashboard-sensor-chart");
@@ -209,9 +211,12 @@ const DashboardModule = (() => {
       // Active / Running experiments + Live SCADA reactions (case-insensitive)
       const runningExps = exps.filter((e) => String(e.status || "").toLowerCase() === "running");
       const completedExps = exps.filter((e) => String(e.status || "").toLowerCase() === "completed");
-      const activeScada = scadaState && scadaState.stations
-        ? Object.values(scadaState.stations).filter((s) => s.active).length
-        : 0;
+      const activeScadaList = scadaState && scadaState.stations
+        ? Object.values(scadaState.stations).filter((s) => s.active)
+        : [];
+      cachedRunningExps = runningExps;
+      cachedActiveScada = activeScadaList;
+      const activeScada = activeScadaList.length;
       const totalLive = runningExps.length + activeScada;
 
       const elActiveExp = document.getElementById("dash-stat-active-exp");
@@ -219,8 +224,13 @@ const DashboardModule = (() => {
       if (elActiveExp) elActiveExp.textContent = String(totalLive).padStart(2, "0");
       if (elActiveExpSub) {
         elActiveExpSub.textContent = activeScada > 0
-          ? `${runningExps.length} exp · ${activeScada} SCADA live`
-          : `${runningExps.length} running now`;
+          ? `${runningExps.length} exp · ${activeScada} SCADA · Click to manage`
+          : `${runningExps.length} running · Click to manage`;
+      }
+
+      const modal = document.getElementById("active-experiments-modal");
+      if (modal && modal.style.display === "flex") {
+        renderActiveExperimentsModal();
       }
 
       const elCompExp = document.getElementById("dash-stat-completed-exp");
@@ -304,6 +314,105 @@ const DashboardModule = (() => {
     }
   }
 
+  function renderActiveExperimentsModal() {
+    const body = document.getElementById("active-exp-modal-body");
+    if (!body) return;
+    const rows = [];
+
+    cachedRunningExps.forEach((exp) => {
+      rows.push(`
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+              <span class="status-pill online" style="font-size:10px;">Batch Experiment</span>
+              <strong>${exp.equipment_id}</strong>
+              <span style="color:var(--text-muted); font-size:12px;">${exp.id}</span>
+            </div>
+            <div style="font-size:13px; font-weight:600;">${exp.title || exp.reaction_category}</div>
+            <div style="font-size:11px; color:var(--text-muted);">Temp: ${exp.temperature_setpoint_degC} °C · Progress: ${exp.progress_pct ?? 0}%</div>
+          </div>
+          <button type="button" class="outline-button" style="border-color:#ef4444; color:#b91c1c; padding:6px 12px; font-size:12px;"
+            onclick="window.DashboardModule.terminateExperiment('${exp.id}')">Stop &amp; Delete</button>
+        </div>
+      `);
+    });
+
+    cachedActiveScada.forEach((st) => {
+      rows.push(`
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+              <span class="status-pill" style="font-size:10px; background:#e0f2fe; color:#0369a1;">Live SCADA</span>
+              <strong>${st.equipment_id}</strong>
+              ${st.interlock_tripped ? `<span class="status-pill danger" style="font-size:10px;">INTERLOCK TRIPPED</span>` : ""}
+            </div>
+            <div style="font-size:13px; font-weight:600;">${st.reaction_name}</div>
+            <div style="font-size:11px; color:var(--text-muted);">Temp: ${st.live_temp_C} °C · pH: ${st.live_pH ?? "N/A"} · Conv: ${st.conversion_pct}%</div>
+          </div>
+          <button type="button" class="outline-button" style="border-color:#ef4444; color:#b91c1c; padding:6px 12px; font-size:12px;"
+            onclick="window.DashboardModule.terminateScada('${st.equipment_id}')">Stop / Remove</button>
+        </div>
+      `);
+    });
+
+    if (rows.length === 0) {
+      body.innerHTML = `<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:13px;">No experiments or SCADA reactions are currently running. All 8 lab stations are free.</div>`;
+    } else {
+      body.innerHTML = rows.join("");
+    }
+  }
+
+  function openActiveExperimentsModal() {
+    const modal = document.getElementById("active-experiments-modal");
+    if (!modal) return;
+    modal.style.display = "flex";
+    fetchLiveDashboard().then(renderActiveExperimentsModal);
+  }
+
+  function closeActiveExperimentsModal() {
+    const modal = document.getElementById("active-experiments-modal");
+    if (modal) modal.style.display = "none";
+  }
+
+  async function terminateExperiment(expId) {
+    try {
+      const token = localStorage.getItem("smartchem_token");
+      if (!token) {
+        if (window.showToast) window.showToast("Sign in (admin/chemist) to stop & delete batch experiments.", "warning");
+        return;
+      }
+      await fetch(`/api/experiments/${expId}/halt`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const delRes = await fetch(`/api/experiments/${expId}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!delRes.ok) {
+        const err = await delRes.json().catch(() => ({}));
+        throw new Error(err.detail || "Failed to delete experiment");
+      }
+      if (window.showToast) window.showToast(`Stopped & deleted experiment ${expId}.`, "success");
+      await fetchLiveDashboard();
+      renderActiveExperimentsModal();
+    } catch (e) {
+      if (window.showToast) window.showToast(e.message, "error");
+    }
+  }
+
+  async function terminateScada(equipmentId) {
+    try {
+      const res = await fetch(`/api/simulator/scada/${equipmentId}/stop`, { method: "POST" });
+      if (!res.ok) throw new Error("Failed to stop SCADA reaction");
+      if (window.showToast) window.showToast(`Stopped Live SCADA reaction on ${equipmentId}.`, "success");
+      await fetchLiveDashboard();
+      renderActiveExperimentsModal();
+    } catch (e) {
+      if (window.showToast) window.showToast(e.message, "error");
+    }
+  }
+
   function init() {
     initChart();
     fetchLiveDashboard();
@@ -311,6 +420,10 @@ const DashboardModule = (() => {
     if (!pollInterval) {
       pollInterval = setInterval(fetchLiveDashboard, 3000);
     }
+
+    document.getElementById("dash-card-active-exp")?.addEventListener("click", openActiveExperimentsModal);
+    document.getElementById("active-exp-modal-close")?.addEventListener("click", closeActiveExperimentsModal);
+    document.getElementById("active-exp-modal-close-btn")?.addEventListener("click", closeActiveExperimentsModal);
 
     const viewAlertsBtn = document.getElementById("dash-view-alerts-btn");
     if (viewAlertsBtn) {
@@ -326,7 +439,9 @@ const DashboardModule = (() => {
     init,
     initChart,
     updateSensors,
-    fetchLiveDashboard
+    fetchLiveDashboard,
+    terminateExperiment,
+    terminateScada
   };
 })();
 

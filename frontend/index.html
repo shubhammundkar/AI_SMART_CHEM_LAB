@@ -155,14 +155,14 @@
               </div>
 
               <div class="stats-grid">
-                <div class="stat-card">
+                <div class="stat-card" id="dash-card-active-exp" style="cursor: pointer;" title="Click to view, stop, or delete running experiments">
                   <div class="stat-icon blue">
                     <i data-lucide="activity" style="width: 21px; height: 21px;"></i>
                   </div>
                   <div>
                     <span>Active Experiments</span>
                     <strong id="dash-stat-active-exp">--</strong>
-                    <small id="dash-stat-active-exp-sub">0 running now</small>
+                    <small id="dash-stat-active-exp-sub">0 running now · Click to manage</small>
                   </div>
                 </div>
 
@@ -1904,6 +1904,27 @@
       </div>
     </div>
 
+    <!-- ==============================================
+         MODAL: ACTIVE RUNNING EXPERIMENTS & SCADA
+    =============================================== -->
+    <div id="active-experiments-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-card" style="max-width: 720px; width: 92%;">
+        <div class="modal-header">
+          <div>
+            <h3>Currently Running Reactions</h3>
+            <span>View, stop, or delete active batch experiments and Live SCADA runs across all labs</span>
+          </div>
+          <button type="button" id="active-exp-modal-close" class="modal-close" title="Close">
+            <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+          </button>
+        </div>
+        <div id="active-exp-modal-body" style="padding: 16px 24px; max-height: 420px; overflow-y: auto;"></div>
+        <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; border-top: 1px solid var(--border);">
+          <button type="button" id="active-exp-modal-close-btn" class="outline-button">Close</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Browser-Compatible Libraries (Local with CDN Fallback) -->
     <script src="js/vendor/chart.umd.min.js"></script>
     <script>
@@ -1924,7 +1945,7 @@
     <!-- Vanilla JavaScript Application Scripts -->
     <script src="js/toast.js?v=4"></script>
     <script src="js/api.js?v=4"></script>
-    <script src="js/dashboard.js?v=4"></script>
+    <script src="js/dashboard.js?v=5"></script>
     <script src="js/digital-twin.js?v=4"></script>
     <script src="js/experiment.js?v=4"></script>
     <script src="js/equipment.js?v=4"></script>
