@@ -70,3 +70,17 @@ def test_scada_lifecycle_pid_and_sis_interlock():
     stop_res = client.post("/api/simulator/scada/EQ-LAB-01/stop")
     assert stop_res.status_code == 200
     assert stop_res.json()["active"] is False
+
+
+def test_scada_single_reaction_station_lock():
+    # Start reaction on EQ-LAB-03
+    r1 = client.post("/api/simulator/scada/EQ-LAB-03/start", json={"reaction_key": "hcl_naoh"})
+    assert r1.status_code == 200
+
+    # Trying to start another reaction on EQ-LAB-03 must fail with 409 Conflict
+    r2 = client.post("/api/simulator/scada/EQ-LAB-03/start", json={"reaction_key": "esterification"})
+    assert r2.status_code == 409
+    assert "occupied" in r2.json()["detail"].lower()
+
+    # Clean up
+    client.post("/api/simulator/scada/EQ-LAB-03/stop")

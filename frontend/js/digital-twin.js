@@ -173,12 +173,27 @@ const DigitalTwinModule = (() => {
 
     const eqType = eq.equipment_type || eq.type || "jacketed_reactor";
     const displayName = eq.name || TYPE_NAMES[eqType] || eq.equipment_id;
-    const typeName = TYPE_NAMES[eqType] || eqType.replace(/_/g, " ").toUpperCase();
+    let typeName = TYPE_NAMES[eqType] || eqType.replace(/_/g, " ").toUpperCase();
     const hasActiveFault = eq.active_fault && eq.active_fault !== "NONE";
-    const statusText = hasActiveFault
+    const scada = eq.scada || null;
+
+    let statusText = hasActiveFault
       ? `Active Fault (${eq.active_fault})`
       : (eq.status === "RUNNING" ? "Currently Active" : (eq.status || "Operational"));
-    const statusClass = hasActiveFault ? "danger" : (eq.status === "RUNNING" ? "online" : "healthy");
+    let statusClass = hasActiveFault ? "danger" : (eq.status === "RUNNING" ? "online" : "healthy");
+
+    if (scada && scada.active) {
+      if (scada.interlock_tripped) {
+        statusText = `INTERLOCK TRIPPED · ${scada.interlock_reason || "Safety Cutout"}`;
+        statusClass = "danger";
+      } else if (scada.vent_valve_open) {
+        statusText = `RUNNING · VENT OPEN (${scada.conversion_pct}% conv)`;
+        statusClass = "warning";
+      } else {
+        statusText = `LIVE SCADA (${scada.conversion_pct}% conv)`;
+      }
+      typeName = `${typeName} · Cooling ${scada.cooling_valve_pct}% · Feed ${scada.feed_pump_pct}%${scada.vent_valve_open ? " · VENT OPEN" : ""}`;
+    }
     const iconName = TYPE_ICONS[eqType] || "flask-conical";
 
     const t = eq.telemetry || {};

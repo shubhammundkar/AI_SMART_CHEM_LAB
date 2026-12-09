@@ -425,17 +425,25 @@ def start_experiment(
             detail=f"Equipment '{exp.equipment_id}' does not exist in laboratory."
         )
 
-    # Check if equipment is busy with another running experiment
+    # Check if equipment is busy with another running experiment or active SCADA reaction
+    from backend.services.scada_engine import scada_engine
+    scada_st = scada_engine.stations.get(exp.equipment_id)
+    if scada_st and scada_st.active:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"{exp.equipment_id} is currently occupied by a live SCADA reaction ({scada_st.reaction_name}). Please stop it or select another lab station."
+        )
+
     other_running = db.query(Experiment).filter(
         Experiment.equipment_id == exp.equipment_id,
         Experiment.status == "Running",
         Experiment.id != exp.id
     ).first()
     if equip.status == "RUNNING" or other_running:
-        other_id = other_running.id if other_running else equip.equipment_id
+        other_id = other_running.id if other_running else exp.equipment_id
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Equipment '{equip.name or equip.equipment_id}' is busy running experiment '{other_id}'."
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"{exp.equipment_id} is currently occupied by running experiment '{other_id}'. Please select another lab station."
         )
 
     exp.status = "Running"

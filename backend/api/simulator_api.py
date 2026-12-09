@@ -130,9 +130,29 @@ def get_scada_state():
 
 
 @router.post("/scada/{equipment_id}/start")
-def start_scada_reaction(equipment_id: str, req: ScadaStartRequest):
+def start_scada_reaction(equipment_id: str, req: ScadaStartRequest, db: Session = Depends(get_db)):
     """Start a live interactive SCADA reaction on the specified reactor station."""
+    from backend.database.models import Experiment
     from backend.services.scada_engine import scada_engine
+
+    st = scada_engine.stations.get(equipment_id)
+    if st and st.active:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"{equipment_id} is currently occupied by a running SCADA reaction ({st.reaction_name}). Stop it first or select another lab station."
+        )
+
+    eq = db.query(Equipment).filter(Equipment.equipment_id == equipment_id).first()
+    running_exp = db.query(Experiment).filter(
+        Experiment.equipment_id == equipment_id,
+        Experiment.status == "Running"
+    ).first()
+    if (eq and eq.status == "RUNNING") or running_exp:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"{equipment_id} is currently occupied by a running experiment. Stop it first or select another lab station."
+        )
+
     try:
         return scada_engine.start_reaction(
             equipment_id=equipment_id,

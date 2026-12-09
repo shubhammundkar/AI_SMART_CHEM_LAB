@@ -934,6 +934,22 @@ const Twin3D = (() => {
       const phVal = tel.pH != null ? Number(tel.pH) : null;
       const gasVal = Number(tel.gas ?? 15.0);
       stationGroup.userData.gasLevel = gasVal;
+      stationGroup.userData.ventOpen = Boolean(eq.scada && eq.scada.vent_valve_open);
+
+      // Lazily create 3D vent steam particles above station
+      if (!stationGroup.userData.ventSteam) {
+        const steam = [];
+        const sGeo = new THREE.SphereGeometry(0.065, 8, 8);
+        const sMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.55 });
+        for (let i = 0; i < 6; i++) {
+          const s = new THREE.Mesh(sGeo, sMat);
+          s.position.set(0.22 + (i % 2) * 0.05, 1.55 + i * 0.14, 0);
+          s.visible = false;
+          stationGroup.add(s);
+          steam.push(s);
+        }
+        stationGroup.userData.ventSteam = steam;
+      }
 
       const liquid = stationGroup.userData.liquid;
       if (liquid && liquid.material) {
@@ -1143,6 +1159,18 @@ const Twin3D = (() => {
           if (showBubbles) {
             b.position.y += speed;
             if (b.position.y > 0.78) b.position.y = 0.30;
+          }
+        });
+      }
+
+      // Rising 3D vent steam when SCADA Vent Valve is OPEN
+      if (group.userData.ventSteam) {
+        const showSteam = Boolean(group.userData.ventOpen && group.userData.isRunning);
+        group.userData.ventSteam.forEach((s) => {
+          s.visible = showSteam;
+          if (showSteam) {
+            s.position.y += 0.016;
+            if (s.position.y > 2.65) s.position.y = 1.55;
           }
         });
       }
