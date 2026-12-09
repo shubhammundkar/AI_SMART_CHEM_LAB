@@ -91,7 +91,7 @@ const PredictionsModule = (() => {
 
       const recent = Array.isArray(res?.recent_predictions) ? res.recent_predictions : [];
       const meta = res?.model_status?.metadata?.models || {};
-      const modelsLoaded = Boolean(res?.model_status?.loaded);
+      const modelsLoaded = Boolean(res?.model_status?.is_loaded);
 
       // Header badge
       const statusBadge = document.getElementById("pred-models-status-badge");
